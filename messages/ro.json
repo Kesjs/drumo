@@ -3,14 +3,42 @@
   "locale": "ro-RO",
   "nav": {
     "categories": "Categorii",
+    "services": "Servicii",
+    "platform": "Platformă",
+    "information": "Informații",
     "howItWorks": "Cum funcționează",
-    "courses": "Cursuri",
-    "exam": "Examen",
+    "howItWorksDesc": "Parcursul complet și plata în tranșe",
+    "courses": "Cursuri pe capitole",
+    "coursesDesc": "Lecții, audio și indicatoare reale",
+    "exam": "Examen online",
+    "examDesc": "Reguli, cronometru și cameră activă",
     "verify": "Verificare atestat",
-    "faq": "Întrebări",
+    "verifyDesc": "Confirmare cod QR și serie unică",
+    "about": "Despre noi",
+    "aboutDesc": "Echipa și principiile platformei",
+    "faq": "Întrebări frecvente",
+    "faqDesc": "Răspunsuri despre taxă și atestat",
+    "contact": "Contact",
+    "contactDesc": "Suport direct pentru candidați",
     "login": "Conectare",
     "signup": "Înscrie-te",
-    "dashboard": "Tablou de bord"
+    "startSignup": "Începe înscrierea",
+    "dashboard": "Tablou de bord",
+    "menuOpen": "Deschide meniul",
+    "menuClose": "Închide meniul",
+    "langSelect": "Selectează limba",
+    "langSelected": "Limbă selectată"
+  },
+  "footer": {
+    "tagline": "Examen auto online, pregătire structurată.",
+    "platformCol": "Platformă",
+    "infoCol": "Informații",
+    "legalCol": "Documente legale",
+    "terms": "Termeni și condiții",
+    "privacy": "Confidențialitate (GDPR)",
+    "cookies": "Cookie-uri",
+    "refunds": "Politica de rambursare",
+    "disclaimer": "Atestatul de reușită PermiStart confirmă rezultatul obținut pe platformă. Nu este permis de conducere și nu înlocuiește examenul oficial organizat de autoritățile competente."
   },
   "legal": {
     "documentName": "atestat de reușită PermiStart",
@@ -19,5 +47,407 @@
   "payment": {
     "noSubscription": "Fără abonament și fără pachete. Plătești o singură taxă pentru categoria aleasă.",
     "refundSummary": "Rambursare integrală în 14 zile calendaristice dacă nu ai început cursurile sau testele; rambursare proporțională conform politicii afișate înainte de plată."
+  },
+  "hero": {
+    "title": "Învață codul rutier și susține examenul teoretic de acasă.",
+    "subtitle": "Cursuri structurate pe capitole cu fotografii reale din România, lecții audio, evaluare adaptivă și examen supravegheat. O singură taxă per categorie, fără abonament — cu atestat verificabil prin cod QR."
+  },
+  "serviceForWho": {
+    "title": "Pregătire completă de acasă, nu doar chestionare la întâmplare.",
+    "subtitle": "PermiStart combină cursul structurat pe capitole cu evaluarea adaptivă pe punctele tale slabe și cu un examen teoretic supravegheat, ca să știi sigur când ești pregătit.",
+    "cards": [
+      {
+        "tag": "Primul permis · România",
+        "title": "Înțelegi regulile, nu doar memorezi grile",
+        "body": "În loc să ghicești răspunsuri la întâmplare, parcurgi lecțiile din Codul rutier cu fotografii reale din intersecții din România, audio și explicații juridice la fiecare întrebare."
+      },
+      {
+        "tag": "Diaspora · Uniunea Europeană",
+        "title": "Pregătire 100% flexibilă, de oriunde",
+        "body": "Studiezi de acasă după program, de pe telefon sau laptop, cu plată transparentă în EUR sau RON (integral sau în tranșe) și fără abonamente lunare."
+      },
+      {
+        "tag": "Profesioniști C1–DE · Școli",
+        "title": "Toate categoriile europene și atestat cu QR",
+        "body": "De la mopede (AM) până la camioane grele și autocare (C1–CE, D1–DE), susții examenul supravegheat cu cameră și primești atestat nominal verificabil public prin cod QR."
+      }
+    ]
+  },
+  "homeCategories": {
+    "title": "Toate categoriile europene, într-un singur loc.",
+    "subtitle": "Acoperim toate cele 15 categorii europene, de la mopede (AM) până la camioane și autobuze cu remorcă. Alege categoria ta și consultă prețurile și opțiunile în tranșe.",
+    "cta": "Vezi categoriile și prețurile",
+    "groups": [
+      { "codes": "AM", "t": "Mopede și cvadricicluri ușoare · 20 întrebări" },
+      { "codes": "A1 · A2 · A", "t": "Motociclete, după cilindree și putere · 20 întrebări" },
+      { "codes": "B1 · B · BE", "t": "Autoturisme ≤ 3.500 kg și remorci · 26 întrebări" },
+      { "codes": "C1 · C1E · C · CE", "t": "Camioane medii, grele și TIR-uri · 26 întrebări" },
+      { "codes": "D1 · D1E · D · DE", "t": "Microbuze, autobuze și autocare · 26 întrebări" }
+    ]
+  },
+  "journey": {
+    "title": "Patru etape, de la înscriere la atestat",
+    "guideLink": "Vezi ghidul complet pas cu pas",
+    "autoPlay": "Redare automată",
+    "chooseStep": "Alege etapa",
+    "steps": [
+      {
+        "short": "Înscriere și acces",
+        "t": "Alegi categoria, trimiți cererea și deblochezi cursurile",
+        "d": "Selectezi categoria dorită, verifici identitatea în siguranță și achiți taxa (integral sau în tranșe). Prima tranșă deschide imediat toate lecțiile.",
+        "points": [
+          "Prețul exact în RON sau EUR este vizibil dinainte de plată",
+          "Documentele KYC sunt criptate și șterse automat la 30 de zile",
+          "Acces instantaneu la capitole încă de la prima tranșă"
+        ],
+        "ctaLabel": "Începe înscrierea"
+      },
+      {
+        "short": "Cursuri și audio",
+        "t": "Înveți pe capitole cu fotografii reale și audio integral",
+        "d": "Fiecare capitol conține rezumat clar, lecție ilustrată cu situații reale din trafic, citire audio și test explicat pe articole de lege.",
+        "points": [
+          "Redare audio completă pentru studiu de pe telefon sau desktop",
+          "Fotografii autentice de pe drumurile naționale și orașe din România",
+          "Explicații juridice la fiecare întrebare greșită sau corectă"
+        ],
+        "ctaLabel": "Explorează capitolele"
+      },
+      {
+        "short": "Evaluare adaptivă",
+        "t": "Repeți exact capitolele unde greșești și îți măsori nivelul",
+        "d": "Motorul adaptiv revine pe temele slabe până când le stăpânești, iar evaluarea globală îți arată transparent dacă ai atins pragul necesar pentru examen.",
+        "points": [
+          "Fără grile repetate la întâmplare fără progres real",
+          "Procent de pregătire afișat transparent în tabloul de bord",
+          "Poți exersa oricât înainte să intri în sala de examen"
+        ],
+        "ctaLabel": "Vezi cum funcționează"
+      },
+      {
+        "short": "Examen și atestat QR",
+        "t": "Susții examenul supravegheat și primești atestatul pe e-mail",
+        "d": "Când soldul e achitat integral și evaluarea e trecută, intri când dorești în examen: cronometru pe întrebare, cameră activă și rezultat afișat imediat.",
+        "points": [
+          "20 sau 26 de întrebări aleatorii cu 60 secunde pe întrebare",
+          "Scor afișat pe loc, cu analiza răspunsurilor la final",
+          "Atestat de reușită PDF cu cod QR verificabil în max. 3 zile"
+        ],
+        "ctaLabel": "Vezi regulile examenului"
+      }
+    ]
+  },
+  "statsBand": {
+    "title": "Garanții măsurabile, de la lege la protecția datelor",
+    "items": [
+      "Aliniat la Codul Rutier (OUG 195/2002 și HG 1391/2006)",
+      "Categorii europene acoperite complet (AM – DE)",
+      "Termen maxim pentru trimiterea atestatului cu cod QR",
+      "Retenție maximă KYC criptat, apoi ștergere automată GDPR"
+    ],
+    "hoursSuffix": "h",
+    "daysSuffix": " zile"
+  },
+  "examSection": {
+    "title": "Un examen în condiții reale",
+    "subtitle": "Sala de examen se deblochează atunci când taxa este achitată integral, identitatea KYC este aprobată și evaluarea globală confirmă pregătirea. Tu alegi când susții proba.",
+    "cta": "Vezi toate regulile sălii de examen",
+    "rules": [
+      {
+        "title": "Cronometru strict & citire audio automată",
+        "desc": "Fiecare întrebare este citită automat (cu opțiuni Reascultă sau Fără sunet) și trece automat la expirarea timpului, fără întoarcere."
+      },
+      {
+        "title": "Cameră activă & jurnal de integritate",
+        "desc": "Camera rămâne pornită continuu pe durata probei, iar ieșirile din pagină sau pierderea focusului se înregistrează cu oră exactă în raport."
+      },
+      {
+        "title": "Set aleatoriu securizat & bilanț imediat",
+        "desc": "Primești o extragere unică din banca de întrebări, scor instant (Admis / Respins), explicațiile juridice și statusul eliberării atestatului."
+      }
+    ]
+  },
+  "paymentSection": {
+    "title": "O singură taxă, plătită cum îți convine",
+    "subtitle": "Fără abonament lunar și fără pachete ascunse. Vezi suma exactă a categoriei tale la înscriere, înainte de orice plată.",
+    "refundLink": "Vezi politica de rambursare (14 zile) →",
+    "plans": [
+      {
+        "title": "Plată integrală (100%)",
+        "badge": "Cursuri + Examen deblocate imediat",
+        "desc": "Achită o singură dată taxa categoriei alese și parcurge pregătirea și examenul în ritmul tău.",
+        "points": [
+          "Acces instantaneu la toate capitolele, audio și teste",
+          "Eligibilitate financiară imediată pentru sala de examen",
+          "Chitanță fiscală automată trimisă pe e-mail"
+        ]
+      },
+      {
+        "title": "Plată în 2–3 tranșe",
+        "badge": "Începi cursurile cu prima tranșă",
+        "desc": "Împarte taxa în tranșe flexibile fără dobândă. Examenul se activează imediat ce soldul este achitat integral.",
+        "points": [
+          "Prima tranșă deblochează toate cursurile și evaluările adaptive",
+          "Achiți restul în 1–2 tranșe, direct din cont, când ești pregătit",
+          "Blocare transparentă a examenului până la plata 100%"
+        ]
+      }
+    ]
+  },
+  "certSection": {
+    "title": "Atestatul ajunge pe e-mail",
+    "subtitleBefore": "După examen, atestatul de reușită este trimis automat pe e-mail în maximum 3 zile. Are număr unic și cod QR, iar oricine poate verifica autenticitatea pe",
+    "verifyLink": "pagina publică de verificare",
+    "facts": ["Număr unic de serie", "Cod QR pe document", "Verificare publică, fără cont", "Pe e-mail în maximum 3 zile"],
+    "note": "Atestatul PermiStart confirmă rezultatul obținut pe platformă. Nu este permis de conducere și nu înlocuiește examenul oficial organizat de autorități."
+  },
+  "testimonialsSection": {
+    "title": "Experiențe ale candidaților",
+    "subtitle": "Pregătire în ritm propriu, atât din țară, cât și din diaspora, cu progres urmărit pe capitole.",
+    "cta": "Verifică un atestat QR",
+    "prev": "Mărturia anterioară",
+    "next": "Mărturia următoare",
+    "ratingOutOf": "Notă {{rating}} din 5"
+  },
+  "faqSection": {
+    "title": "Întrebări frecvente",
+    "subtitleBefore": "Nu găsești răspunsul? Consultă",
+    "allQuestions": "toate întrebările",
+    "or": "sau",
+    "writeUs": "scrie-ne direct",
+    "items": [
+      {
+        "q": "De ce să mă pregătesc și să dau examenul pe PermiStart?",
+        "a": "PermiStart îți oferă o pregătire completă, structurată pe capitole, cu fotografii reale ale indicatoarelor din România, lecții audio și un motor adaptiv care insistă exact pe temele la care mai greșești."
+      },
+      {
+        "q": "La ce îmi folosește atestatul de reușită PermiStart?",
+        "a": "Atestatul de reușită PermiStart (PDF cu serie unică și cod QR verificabil public) confirmă pe platformă că ai parcurs programa categoriei tale și ai promovat testul teoretic supravegheat."
+      },
+      {
+        "q": "Pot plăti în tranșe și există abonament?",
+        "a": "Nu există abonament lunar. Plătești o singură taxă pentru categoria aleasă, afișată clar înainte de plată. Prima tranșă deblochează imediat cursurile și testele, iar examenul final se deblochează după achitarea integrală."
+      },
+      {
+        "q": "De ce cereți act de identitate și selfie?",
+        "a": "Pentru ca atestatul tău să aibă credibilitate la verificare, confirmăm că persoana înscrisă este cea care susține examenul. Documentele sunt stocate criptat și șterse automat după 30 de zile (conform GDPR)."
+      }
+    ]
+  },
+  "finalCta": {
+    "title": "Alege categoria și începe pregătirea azi.",
+    "subtitle": "Înscrierea durează câteva minute. Vezi taxa exactă înainte să plătești și deblochezi cursurile imediat.",
+    "cta1": "Alege categoria și începe",
+    "cta2": "Vezi taxele pe categorii"
+  },
+  "signupPage": {
+    "title": "Formular de înscriere",
+    "subtitle": "Completează cererea de înscriere pentru categoria dorită. Nu plătești nimic online acum — echipa noastră îți confirmă accesul și opțiunile de plată în tranșe în cel mult 24 de ore.",
+    "alreadyAccount": "Ai deja cont activ?",
+    "loginHere": "Conectează-te",
+    "fullName": "Nume complet",
+    "fullNamePh": "ex. Andrei Popescu",
+    "email": "Adresă de e-mail",
+    "emailPh": "nume@exemplu.ro",
+    "phone": "Telefon",
+    "phonePh": "ex. +40 722 000 000",
+    "country": "Țara de reședință",
+    "address": "Adresă de domiciliu",
+    "addressPh": "Oraș, stradă sau țară",
+    "profession": "Profesie",
+    "professionPh": "ex. Șofer, student, tehnician",
+    "category": "Categoria de permis dorită",
+    "topic": "Obiectul cererii",
+    "topics": [
+      "Înscriere pregătire teoretică + evaluare online",
+      "Pregătire completă în limba română (Diaspora)",
+      "Informații plată în 2–3 tranșe și acces capitole",
+      "Altă solicitare privind categoriile AM–DE"
+    ],
+    "message": "Mesaj și detalii suplimentare",
+    "messagePh": "Scrie categoria vizată, dacă preferi plata în tranșe sau programul tău de studiu...",
+    "consentBefore": "Am citit și accept",
+    "terms": "Termenii și condițiile",
+    "and": "și",
+    "privacy": "Politica de confidențialitate (GDPR)",
+    "submit": "Trimite cererea de înscriere",
+    "submitting": "Se trimite cererea...",
+    "summaryTitle": "Rezumat tarif",
+    "totalFee": "Taxă totală pregătire",
+    "installments": "Sau în {{n}} tranșe, de la",
+    "firstInstallment": "prima tranșă",
+    "examOnline": "Examen teoretic online",
+    "examSpec": "{{q}} întrebări · prag {{pass}}/{{q}}",
+    "noImmediateTitle": "Fără plată online obligatorie la înscriere",
+    "noImmediateBody": "Acest formular trimite cererea ta de înscriere către echipa PermiStart. Confirmăm eligibilitatea și modalitatea de plată dorită înainte de activarea accesului.",
+    "successTitle": "Cerere înregistrată cu succes",
+    "successRef": "Referință",
+    "successBody": "Mulțumim, {{name}}. Solicitarea ta pentru {{category}} ({{country}}) a ajuns la echipa PermiStart. Vei primi un răspuns pe {{email}} sau la {{phone}} în cel mult 24 de ore lucrătoare cu pașii de acces și opțiunile de plată în tranșe — fără nicio taxă percepută acum.",
+    "backCategories": "Înapoi la categorii",
+    "sendAnother": "Trimite o altă cerere"
+  },
+  "contactPage": {
+    "heroTitle": "Suport direct pentru candidați.",
+    "heroSubtitle": "Pentru întrebări despre cont, plăți în tranșe, verificarea identității (KYC), rambursări sau atestate emise, echipa noastră îți răspunde pe e-mail.",
+    "heroCta": "Consultă întrebările frecvente",
+    "directTitle": "Canale directe",
+    "directSubtitle": "Selectează subiectul potrivit în formular sau scrie-ne direct la adresele oficiale de mai jos.",
+    "supportLabel": "Suport general și plăți",
+    "dpoLabel": "Protecția datelor (GDPR / KYC)",
+    "operatorLabel": "Operator platformă",
+    "refundsLink": "Politica de rambursări",
+    "verifyLink": "Verificare atestat QR",
+    "formName": "Nume și prenume",
+    "formNamePh": "ex. Andrei Popescu",
+    "formEmail": "Adresă de e-mail",
+    "formEmailPh": "nume@exemplu.ro",
+    "formTopic": "Subiect",
+    "topics": [
+      "Întrebare generală",
+      "Înscriere și categorii de permis",
+      "Plată în tranșe / chitanță Stripe",
+      "Verificare identitate (KYC)",
+      "Atestat de reușită și cod QR",
+      "Cerere de rambursare"
+    ],
+    "formMessage": "Mesaj",
+    "formMessagePh": "Descrie situația sau întrebarea ta...",
+    "submit": "Trimite mesajul",
+    "submitting": "Se trimite...",
+    "sentToast": "Mesaj trimis",
+    "sentMsg": "Mesajul a fost înregistrat. Îți răspundem pe e-mail în cel mai scurt timp."
+  },
+  "servicesPage": {
+    "heroTitle": "Servicii construite pentru pregătire clară, de la primul capitol până la atestat.",
+    "heroSubtitle": "Tot ce ai nevoie pentru pregătirea teoretică auto: cursuri foto și audio, evaluare adaptivă, examen supravegheat și verificare instantanee prin cod QR.",
+    "heroCta1": "Alege categoria",
+    "heroCta2": "Contactează echipa",
+    "blocks": [
+      {
+        "title": "Pregătire teoretică structurată pentru 15 categorii europene",
+        "body": "Parcurgi legislația rutieră din România (OUG 195/2002 și HG 1391/2006) pe capitole organizate logic, ilustrate cu fotografii reale de pe șoselele naționale. Fiecare lecție include citire audio și test de antrenament cu explicația articolului de lege.",
+        "cta": "Vezi categoriile și prețurile"
+      },
+      {
+        "title": "Formare online flexibilă pentru candidații din țară și diaspora",
+        "body": "Studiezi în limba română din orice țară europeană, de pe telefon sau desktop, fără program fix. Taxa unică per categorie se poate achita integral sau în 2–3 tranșe transparente, iar accesul complet la capitole se deschide din prima zi.",
+        "cta": "Începe înscrierea"
+      },
+      {
+        "title": "Evaluare adaptivă, examen supravegheat și atestat QR",
+        "body": "Motorul adaptiv revine asupra capitolelor unde apar ezitări înainte de examenul final cronometrat la 60 secunde pe întrebare. După promovare primești automat pe e-mail atestatul PDF cu serie unică și cod QR verificabil instant online.",
+        "cta": "Verifică un atestat QR"
+      }
+    ],
+    "support": [
+      {
+        "title": "Înscriere pe categorie",
+        "body": "Consultă tarifele reale pentru toate cele 15 categorii europene (AM – DE) și alege plata integrală sau în tranșe.",
+        "cta": "Vezi categoriile și prețurile"
+      },
+      {
+        "title": "Discută cu echipa",
+        "body": "Ai nelămuriri legate de capitole, verificarea KYC, facturare sau regulile examenului supravegheat?",
+        "cta": "Trimite un mesaj echipei"
+      },
+      {
+        "title": "Asistență WhatsApp",
+        "body": "Echipa noastră de suport răspunde candidaților din România și din diaspora pentru îndrumare tehnică și administrativă.",
+        "cta": "Deschide conversația WhatsApp"
+      }
+    ],
+    "testimonialsTitle": "Experiențe ale candidaților",
+    "testimonialsSubtitle": "Recenzii reale despre pregătirea pe capitole, plata în tranșe și atestatul verificabil cu cod QR.",
+    "verifyCta": "Verifică un atestat QR"
+  },
+  "aboutPage": {
+    "heroTitle": "Construit pentru candidații care vor să înțeleagă drumul.",
+    "heroSubtitle": "PermiStart combină lecții structurate după Codul rutier din România (OUG 195/2002 și HG 1391/2006) cu fotografii reale de pe șoselele naționale și examen supravegheat.",
+    "heroCta1": "Vezi categoriile și prețurile",
+    "heroCta2": "Contactează echipa",
+    "aboutHeading": "Despre noi",
+    "directorRole": "Director general PermiStart",
+    "directorP1": "Pasionată de siguranța rutieră și de pregătirea temeinică a noilor șoferi, Irina Ionescu a coordonat lansarea platformei PermiStart cu un obiectiv clar: să ofere candidaților din România și din diaspora o pregătire teoretică ordonată pe capitole, ușor de urmărit și complet transparentă.",
+    "directorP2": "Platforma acoperă integral toate cele 15 categorii europene — de la AM, A1, A2, A și B1, B, BE până la categoriile profesionale C1, C1E, C, CE, D1, D1E, D și DE — cu lecții foto reale, citire audio, evaluare adaptivă și atestat electronic verificabil prin cod QR.",
+    "teamTitle": "Membrii echipei",
+    "teamSubtitle": "Specialiștii care coordonează programa didactică, verificarea conformității GDPR și suportul zilnic pentru candidați.",
+    "leadRole": "Formator principal legislație rutieră",
+    "leadTag": "15 categorii · AM – DE",
+    "leadBio": "Elaborează structura capitolelor, explicațiile juridice după OUG 195/2002 și scenariile foto reale pentru toate categoriile europene.",
+    "members": [
+      {
+        "role": "Consilier juridic & Conformitate GDPR",
+        "tag": "Audit & KYC 30 zile",
+        "bio": "Supraveghează transparența contractuală, politicile de rambursare și ștergerea automată a actelor de identitate la cel mult 30 de zile."
+      },
+      {
+        "role": "Secretar general & Suport candidați",
+        "tag": "România & Diaspora",
+        "bio": "Gestionează comunicarea directă cu candidații din țară și din străinătate, de la înscriere până la atestatul QR."
+      }
+    ],
+    "visionTitle": "Experiență de învățare personalizată",
+    "visionQuote": "Codul rutier nu se stăpânește memorând mecanic variante izolate. Am construit PermiStart ca fiecare candidat — fie că învață din România sau din diaspora — să parcurgă materia ordonat pe capitole, să primească explicația articolului de lege și să intre în examen sigur pe deciziile lui.",
+    "col1Title": "Progres structurat, fără costuri ascunse",
+    "col1Body": "Am reunit cursurile scrise și audio, indicatoarele fotografiate pe drumuri reale și evaluarea finală într-un singur parcurs. Din prima seară după prima tranșă ai acces complet la capitolele categoriei tale, de pe telefon sau desktop.",
+    "col2Title": "Evaluare adaptivă și trasabilitate QR",
+    "col2Body": "Testarea adaptivă identifică subiectele unde mai apar ezitări și revine punctual asupra lor înaintea examenului final supravegheat. La final, primești un atestat electronic cu cod QR verificabil instant online.",
+    "statsTitle": "Reperele platformei PermiStart",
+    "principlesTitle": "Principiile după care funcționăm",
+    "principlesSubtitle": "Fiecare regulă de acces, de plată și de confidențialitate este transparentă dinaintea înscrierii și aplicată strict pe server.",
+    "principles": [
+      {
+        "title": "Fără abonamente ascunse",
+        "body": "Plătești o singură taxă stabilită în funcție de categoria aleasă (toate cele 15 categorii europene AM–DE), integral sau în 2–3 tranșe. Vezi suma exactă înainte de plată."
+      },
+      {
+        "title": "Pregătire reală, nu memorare mecanică",
+        "body": "Motorul adaptiv revine asupra capitolelor unde apar greșeli, iar sala de examen devine accesibilă abia după promovarea evaluării globale."
+      },
+      {
+        "title": "Onestitate juridică totală",
+        "body": "Atestatul de reușită PermiStart confirmă pregătirea și evaluarea pe platformă; nu este prezentat drept permis de conducere și nu înlocuiește examenul oficial."
+      },
+      {
+        "title": "Protecția datelor conform GDPR",
+        "body": "Documentele de identitate încărcate pentru verificarea KYC sunt stocate criptat cu acces restricționat și șterse automat la cel mult 30 de zile."
+      }
+    ],
+    "operatorTitle": "Operator și transparență juridică",
+    "operatorSubtitle": "Platforma este operată din Uniunea Europeană, cu procesarea plăților securizată prin Stripe și stocarea datelor conform legislației europene privind protecția datelor.",
+    "privacyCta": "Politica de confidențialitate"
+  },
+  "categoriesPage": {
+    "heroTitle": "Alege categoria. Vezi taxa din start.",
+    "heroSubtitle": "Toate cele 15 categorii europene de permis cu cursuri dedicate, evaluare adaptivă și examen supravegheat. O singură taxă per categorie — plătită integral sau în tranșe, fără abonament.",
+    "startWithB": "Începe cu Categoria B",
+    "compareAll": "Compară toate categoriile",
+    "twoWheels": "Două roți",
+    "cars": "Autoturisme",
+    "heavy": "Camioane & Autobuze",
+    "from": "de la",
+    "filters": {
+      "all": "Toate",
+      "moto": "Mopede & Moto",
+      "cars": "Autoturisme",
+      "trucks": "Camioane",
+      "buses": "Autobuze"
+    },
+    "currencyToggle": "Monedă afișare",
+    "detailsCta": "Detalii categorie",
+    "enrollCta": "Cere înscrierea",
+    "ageLabel": "Vârstă min.",
+    "yearsSuffix": "ani",
+    "examLabel": "Examen",
+    "questionsSuffix": "întrebări",
+    "passMarkLabel": "Prag admis",
+    "firstInstallment": "Prima tranșă de la",
+    "includedTitle": "Ce include taxa fiecărei categorii",
+    "included": [
+      "Toate capitolele cu fotografii reale și redare audio",
+      "Evaluare adaptivă nelimitată + evaluare globală de pregătire",
+      "Sesiune de examen online supravegheat cu rezultat imediat",
+      "Atestat de reușită PermiStart PDF cu cod QR verificabil"
+    ]
   }
 }

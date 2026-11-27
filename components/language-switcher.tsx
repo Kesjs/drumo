@@ -3,9 +3,9 @@
 import { useEffect, useRef, useState } from "react";
 import { Check } from "lucide-react";
 import { ChevronDownIcon } from "@heroicons/react/24/outline";
+import { useI18n } from "@/components/i18n-provider";
+import type { Locale } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
-
-export type Locale = "ro" | "fr" | "en" | "es";
 
 export const SUPPORTED_LANGUAGES: ReadonlyArray<{
   code: Locale;
@@ -17,13 +17,6 @@ export const SUPPORTED_LANGUAGES: ReadonlyArray<{
   { code: "en", short: "EN", label: "English" },
   { code: "es", short: "ES", label: "Español" },
 ];
-
-const STORAGE_KEY = "permistart_lang";
-const CHANGE_EVENT = "permistart:lang-change";
-
-function isLocale(value: string | null | undefined): value is Locale {
-  return value === "ro" || value === "fr" || value === "en" || value === "es";
-}
 
 function LanguageFlag({ code }: { code: Locale }) {
   if (code === "ro") {
@@ -69,29 +62,9 @@ export function LanguageSwitcher({
 }: {
   onDarkOverlay?: boolean;
 }) {
-  const [lang, setLang] = useState<Locale>("ro");
+  const { locale, t, setLocale } = useI18n();
   const [open, setOpen] = useState(false);
   const rootRef = useRef<HTMLDivElement | null>(null);
-
-  useEffect(() => {
-    try {
-      const saved = window.localStorage.getItem(STORAGE_KEY);
-      if (isLocale(saved)) {
-        setLang(saved);
-        document.documentElement.lang = saved;
-      }
-    } catch {
-      // Ignore storage failures in restricted contexts
-    }
-
-    function onSync(event: Event) {
-      const next = (event as CustomEvent<Locale>).detail;
-      if (isLocale(next)) setLang(next);
-    }
-
-    window.addEventListener(CHANGE_EVENT, onSync);
-    return () => window.removeEventListener(CHANGE_EVENT, onSync);
-  }, []);
 
   useEffect(() => {
     if (!open) return;
@@ -112,19 +85,11 @@ export function LanguageSwitcher({
   }, [open]);
 
   function selectLanguage(next: Locale) {
-    setLang(next);
     setOpen(false);
-    try {
-      window.localStorage.setItem(STORAGE_KEY, next);
-      document.cookie = `${STORAGE_KEY}=${next}; path=/; max-age=31536000; samesite=lax`;
-      document.documentElement.lang = next;
-    } catch {
-      // Ignore storage failures
-    }
-    window.dispatchEvent(new CustomEvent<Locale>(CHANGE_EVENT, { detail: next }));
+    setLocale(next);
   }
 
-  const current = SUPPORTED_LANGUAGES.find((item) => item.code === lang) ?? SUPPORTED_LANGUAGES[0];
+  const current = SUPPORTED_LANGUAGES.find((item) => item.code === locale) ?? SUPPORTED_LANGUAGES[0];
 
   return (
     <div ref={rootRef} className="relative">
@@ -133,7 +98,7 @@ export function LanguageSwitcher({
         onClick={() => setOpen((v) => !v)}
         aria-expanded={open}
         aria-haspopup="listbox"
-        aria-label={`Limbă selectată: ${current.label}`}
+        aria-label={`${t.nav.langSelected}: ${current.label}`}
         className={cn(
           "inline-flex min-h-[40px] items-center gap-1.5 rounded border px-2.5 py-1.5 text-xs font-semibold transition-colors",
           "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-signal focus-visible:ring-offset-1",
@@ -153,11 +118,11 @@ export function LanguageSwitcher({
       {open ? (
         <div
           role="listbox"
-          aria-label="Selectează limba"
+          aria-label={t.nav.langSelect}
           className="absolute right-0 top-full z-50 mt-2 w-44 rounded-lg border-2 border-asphalt bg-surface p-1.5 text-asphalt shadow-[0_14px_30px_rgba(24,32,43,0.18)]"
         >
           {SUPPORTED_LANGUAGES.map((item) => {
-            const active = item.code === lang;
+            const active = item.code === locale;
             return (
               <button
                 key={item.code}

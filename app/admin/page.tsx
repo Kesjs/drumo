@@ -49,6 +49,38 @@ export default async function AdminHomePage() {
           </Panel>
         </div>
 
+        <Panel>
+          <div className="flex flex-wrap items-baseline justify-between gap-2">
+            <div>
+              <h2 className="font-cond text-2xl font-bold">Cereri de înscriere și mesaje</h2>
+              <p className="text-xs text-mute">
+                Trimiterile din formularele <code className="font-mono">/inscriere</code> și{" "}
+                <code className="font-mono">/contact</code> ({data.contactMessages.length}).
+              </p>
+            </div>
+          </div>
+          {data.contactMessages.length === 0 ? (
+            <p className="mt-4 text-sm text-mute">Nu există cereri înregistrate momentan.</p>
+          ) : (
+            <div className="mt-4 divide-y divide-line">
+              {data.contactMessages.slice(0, 20).map((msg) => (
+                <div key={msg.id} className="py-3 text-sm">
+                  <div className="flex flex-wrap items-baseline justify-between gap-2">
+                    <p className="font-semibold text-asphalt">
+                      {msg.name} <span className="font-mono text-xs font-normal text-mute">({msg.email})</span>
+                    </p>
+                    <span className="font-mono text-xs text-mute">
+                      {new Date(msg.created_at).toLocaleString("ro-RO")} · {msg.id}
+                    </span>
+                  </div>
+                  <p className="mt-1 text-xs font-semibold text-sign">{msg.topic}</p>
+                  <p className="mt-1 whitespace-pre-line text-xs leading-relaxed text-mute">{msg.message}</p>
+                </div>
+              ))}
+            </div>
+          )}
+        </Panel>
+
         <AdminConfigForm
           initialLabel={data.config.certificate_label}
           initialAccredited={data.config.accredited}

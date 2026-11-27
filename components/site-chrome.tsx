@@ -9,6 +9,7 @@ import { LEGAL_ENTITY } from "@/lib/config";
 import { Logo } from "./logo";
 import { FloatingActions } from "./floating-actions";
 import { LanguageSwitcher } from "./language-switcher";
+import { useI18n } from "./i18n-provider";
 
 type NavItem =
   | { kind: "link"; href: string; label: string }
@@ -55,11 +56,38 @@ export function PublicHeader({
   loggedIn?: boolean;
   overlay?: boolean;
 }) {
+  const { t } = useI18n();
   const [open, setOpen] = useState(false);
   const [openDropdown, setOpenDropdown] = useState<string | null>(null);
   const [scrolled, setScrolled] = useState(false);
   const navRef = useRef<HTMLElement | null>(null);
   const reduce = useReducedMotion();
+
+  const publicNav: NavItem[] = [
+    { kind: "link", href: "/categorii", label: t.nav.categories },
+    { kind: "link", href: "/servicii", label: t.nav.services },
+    {
+      kind: "dropdown",
+      id: "platforma",
+      label: t.nav.platform,
+      items: [
+        { href: "/cum-functioneaza", label: t.nav.howItWorks, desc: t.nav.howItWorksDesc },
+        { href: "/cursuri", label: t.nav.courses, desc: t.nav.coursesDesc },
+        { href: "/examen", label: t.nav.exam, desc: t.nav.examDesc },
+        { href: "/verificare", label: t.nav.verify, desc: t.nav.verifyDesc },
+      ],
+    },
+    {
+      kind: "dropdown",
+      id: "informatii",
+      label: t.nav.information,
+      items: [
+        { href: "/despre-noi", label: t.nav.about, desc: t.nav.aboutDesc },
+        { href: "/intrebari-frecvente", label: t.nav.faq, desc: t.nav.faqDesc },
+        { href: "/contact", label: t.nav.contact, desc: t.nav.contactDesc },
+      ],
+    },
+  ];
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24);
@@ -111,8 +139,8 @@ export function PublicHeader({
           <Logo className="h-10 sm:h-11" />
         </Link>
 
-        <nav ref={navRef} aria-label="Navigare principală" className="hidden items-center gap-6 whitespace-nowrap text-sm lg:flex">
-          {PUBLIC_NAV.map((item) => {
+        <nav ref={navRef} aria-label={t.nav.platform} className="hidden items-center gap-6 whitespace-nowrap text-sm lg:flex">
+          {publicNav.map((item) => {
             if (item.kind === "link") {
               return (
                 <Link
@@ -180,7 +208,7 @@ export function PublicHeader({
           <div className="hidden items-center gap-3 md:flex">
             {loggedIn ? (
               <Link href="/tablou-de-bord" className={ctaBtn}>
-                Tablou de bord
+                {t.nav.dashboard}
               </Link>
             ) : (
               <>
@@ -188,10 +216,10 @@ export function PublicHeader({
                   href="/conectare"
                   className={`inline-flex min-h-[40px] items-center px-3 py-2 text-sm font-semibold transition-colors hover:text-signal ${tone}`}
                 >
-                  Conectare
+                  {t.nav.login}
                 </Link>
                 <Link href="/inscriere" className={ctaBtn}>
-                  Înscrie-te
+                  {t.nav.signup}
                 </Link>
               </>
             )}
@@ -201,7 +229,7 @@ export function PublicHeader({
             type="button"
             onClick={() => setOpen((v) => !v)}
             aria-expanded={open}
-            aria-label={open ? "Închide meniul" : "Deschide meniul"}
+            aria-label={open ? t.nav.menuClose : t.nav.menuOpen}
             className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded border border-line bg-surface text-asphalt lg:hidden"
           >
             {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
@@ -216,8 +244,8 @@ export function PublicHeader({
           transition={{ duration: 0.2 }}
           className="max-h-[calc(100svh-4rem)] overflow-y-auto border-t border-line bg-surface px-5 py-4 lg:hidden"
         >
-          <nav aria-label="Meniu mobil" className="space-y-3">
-            {PUBLIC_NAV.map((item) => {
+          <nav aria-label={t.nav.platform} className="space-y-3">
+            {publicNav.map((item) => {
               if (item.kind === "link") {
                 return (
                   <Link
@@ -256,7 +284,7 @@ export function PublicHeader({
                 onClick={() => setOpen(false)}
                 className="flex min-h-[44px] items-center justify-center rounded bg-signal px-4 font-semibold text-asphalt"
               >
-                Tablou de bord
+                {t.nav.dashboard}
               </Link>
             ) : (
               <>
@@ -265,14 +293,14 @@ export function PublicHeader({
                   onClick={() => setOpen(false)}
                   className="flex min-h-[44px] items-center justify-center rounded bg-signal px-4 font-semibold text-asphalt"
                 >
-                  Începe înscrierea
+                  {t.nav.startSignup}
                 </Link>
                 <Link
                   href="/conectare"
                   onClick={() => setOpen(false)}
                   className="flex min-h-[44px] items-center justify-center rounded border border-asphalt bg-surface px-4 font-semibold text-asphalt"
                 >
-                  Conectare
+                  {t.nav.login}
                 </Link>
               </>
             )}
@@ -302,6 +330,7 @@ const linkCls =
   "inline-flex min-h-[36px] items-center text-chalk/70 transition-colors hover:text-signal hover:underline";
 
 export function PublicFooter() {
+  const { t } = useI18n();
   const reduce = useReducedMotion();
   const col = (i: number) =>
     reduce
@@ -319,10 +348,10 @@ export function PublicFooter() {
       <RoadLine />
       <div className="mx-auto grid max-w-6xl gap-10 px-5 py-14 sm:grid-cols-2 md:grid-cols-[1.5fr_1fr_1fr_1fr]">
         <motion.div {...col(0)} className="space-y-2">
-          <Link href="/" aria-label="PermiStart, prima pagină" className="inline-block text-chalk">
+          <Link href="/" aria-label="PermiStart" className="inline-block text-chalk">
             <Logo className="h-12" tagline={false} />
           </Link>
-          <p className="pt-2 text-chalk">Examen auto online, în limba română.</p>
+          <p className="pt-2 text-chalk">{t.footer.tagline}</p>
           <p>{LEGAL_ENTITY.companyPlaceholder}</p>
           <p>
             {LEGAL_ENTITY.cuiPlaceholder} · {LEGAL_ENTITY.regComPlaceholder}
@@ -334,40 +363,39 @@ export function PublicFooter() {
         </motion.div>
 
         <motion.div {...col(1)} className="space-y-2">
-          <p className="font-semibold text-chalk">Platformă</p>
+          <p className="font-semibold text-chalk">{t.footer.platformCol}</p>
           <ul className="space-y-0.5">
-            <li><Link className={linkCls} href="/categorii">Categorii de permis</Link></li>
-            <li><Link className={linkCls} href="/servicii">Servicii</Link></li>
-            <li><Link className={linkCls} href="/cum-functioneaza">Cum funcționează</Link></li>
-            <li><Link className={linkCls} href="/cursuri">Cursuri pe capitole</Link></li>
-            <li><Link className={linkCls} href="/examen">Examen online</Link></li>
-            <li><Link className={linkCls} href="/verificare">Verificare atestat</Link></li>
+            <li><Link className={linkCls} href="/categorii">{t.nav.categories}</Link></li>
+            <li><Link className={linkCls} href="/servicii">{t.nav.services}</Link></li>
+            <li><Link className={linkCls} href="/cum-functioneaza">{t.nav.howItWorks}</Link></li>
+            <li><Link className={linkCls} href="/cursuri">{t.nav.courses}</Link></li>
+            <li><Link className={linkCls} href="/examen">{t.nav.exam}</Link></li>
+            <li><Link className={linkCls} href="/verificare">{t.nav.verify}</Link></li>
           </ul>
         </motion.div>
 
         <motion.div {...col(2)} className="space-y-2">
-          <p className="font-semibold text-chalk">Informații</p>
+          <p className="font-semibold text-chalk">{t.footer.infoCol}</p>
           <ul className="space-y-0.5">
-            <li><Link className={linkCls} href="/despre-noi">Despre noi</Link></li>
-            <li><Link className={linkCls} href="/intrebari-frecvente">Întrebări frecvente</Link></li>
-            <li><Link className={linkCls} href="/contact">Contact</Link></li>
+            <li><Link className={linkCls} href="/despre-noi">{t.nav.about}</Link></li>
+            <li><Link className={linkCls} href="/intrebari-frecvente">{t.nav.faq}</Link></li>
+            <li><Link className={linkCls} href="/contact">{t.nav.contact}</Link></li>
           </ul>
         </motion.div>
 
         <motion.div {...col(3)} className="space-y-2">
-          <p className="font-semibold text-chalk">Documente legale</p>
+          <p className="font-semibold text-chalk">{t.footer.legalCol}</p>
           <ul className="space-y-0.5">
-            <li><Link className={linkCls} href="/termeni">Termeni și condiții</Link></li>
-            <li><Link className={linkCls} href="/confidentialitate">Confidențialitate (GDPR)</Link></li>
-            <li><Link className={linkCls} href="/cookie-uri">Cookie-uri</Link></li>
-            <li><Link className={linkCls} href="/rambursari">Politica de rambursare</Link></li>
+            <li><Link className={linkCls} href="/termeni">{t.footer.terms}</Link></li>
+            <li><Link className={linkCls} href="/confidentialitate">{t.footer.privacy}</Link></li>
+            <li><Link className={linkCls} href="/cookie-uri">{t.footer.cookies}</Link></li>
+            <li><Link className={linkCls} href="/rambursari">{t.footer.refunds}</Link></li>
           </ul>
         </motion.div>
       </div>
 
       <div className="mx-auto max-w-6xl border-t border-chalk/15 px-5 py-6 pb-20 text-xs text-chalk/60 sm:pb-6">
-        Atestatul de reușită PermiStart confirmă rezultatul obținut pe platformă. Nu este permis de conducere și nu
-        înlocuiește examenul oficial organizat de autoritățile competente.
+        {t.footer.disclaimer}
       </div>
     </footer>
     <FloatingActions />

@@ -3,8 +3,72 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { Button, FieldInput, FieldLabel, NoticeBox } from "@/components/ui/primitives";
+import type { Locale } from "@/lib/i18n";
+import { useI18n } from "./i18n-provider";
+
+const FORM_COPY: Record<
+  Locale,
+  {
+    failed: string;
+    netErr: string;
+    idLabel: string;
+    idPh: string;
+    pwLabel: string;
+    checking: string;
+    submit: string;
+    testTitle: string;
+    candidate: string;
+  }
+> = {
+  ro: {
+    failed: "Autentificare eșuată.",
+    netErr: "Eroare de rețea.",
+    idLabel: "E-mail sau telefon",
+    idPh: "nume@exemplu.ro",
+    pwLabel: "Parolă",
+    checking: "Se verifică...",
+    submit: "Intră în cont",
+    testTitle: "Conturi locale de testare:",
+    candidate: "Candidat:",
+  },
+  fr: {
+    failed: "Échec de la connexion.",
+    netErr: "Erreur réseau.",
+    idLabel: "E-mail ou téléphone",
+    idPh: "nom@exemple.fr",
+    pwLabel: "Mot de passe",
+    checking: "Vérification...",
+    submit: "Se connecter",
+    testTitle: "Comptes locaux de test :",
+    candidate: "Candidat :",
+  },
+  en: {
+    failed: "Sign in failed.",
+    netErr: "Network error.",
+    idLabel: "Email or phone",
+    idPh: "name@example.com",
+    pwLabel: "Password",
+    checking: "Signing in...",
+    submit: "Sign in",
+    testTitle: "Local test accounts:",
+    candidate: "Candidate:",
+  },
+  es: {
+    failed: "Error de autenticación.",
+    netErr: "Error de red.",
+    idLabel: "Correo o teléfono",
+    idPh: "nombre@ejemplo.es",
+    pwLabel: "Contraseña",
+    checking: "Verificando...",
+    submit: "Entrar en la cuenta",
+    testTitle: "Cuentas locales de prueba:",
+    candidate: "Candidato:",
+  },
+};
 
 export function LoginForm({ nextPath, localTestHint }: { nextPath: string; localTestHint: boolean }) {
+  const { locale } = useI18n();
+  const c = FORM_COPY[locale];
   const router = useRouter();
   const [identifier, setIdentifier] = useState("");
   const [password, setPassword] = useState("");
@@ -23,14 +87,14 @@ export function LoginForm({ nextPath, localTestHint }: { nextPath: string; local
       });
       const data = await res.json();
       if (!res.ok) {
-        setError(data.error || "Autentificare eșuată.");
+        setError(data.error || c.failed);
       } else {
         const dest = data.user?.role === "admin" && nextPath === "/tablou-de-bord" ? "/admin" : nextPath;
         router.push(dest);
         router.refresh();
       }
     } catch {
-      setError("Eroare de rețea.");
+      setError(c.netErr);
     } finally {
       setLoading(false);
     }
@@ -41,19 +105,19 @@ export function LoginForm({ nextPath, localTestHint }: { nextPath: string; local
       {error ? <NoticeBox tone="error">{error}</NoticeBox> : null}
 
       <div>
-        <FieldLabel htmlFor="l-id">E-mail sau telefon</FieldLabel>
+        <FieldLabel htmlFor="l-id">{c.idLabel}</FieldLabel>
         <FieldInput
           id="l-id"
           required
           value={identifier}
           onChange={(e) => setIdentifier(e.target.value)}
-          placeholder="nume@exemplu.ro"
+          placeholder={c.idPh}
           className="mt-1.5"
         />
       </div>
 
       <div>
-        <FieldLabel htmlFor="l-pw">Parolă</FieldLabel>
+        <FieldLabel htmlFor="l-pw">{c.pwLabel}</FieldLabel>
         <FieldInput
           id="l-pw"
           type="password"
@@ -65,14 +129,14 @@ export function LoginForm({ nextPath, localTestHint }: { nextPath: string; local
       </div>
 
       <Button type="submit" disabled={loading} className="w-full">
-        {loading ? "Se verifică..." : "Intră în cont"}
+        {loading ? c.checking : c.submit}
       </Button>
 
       {localTestHint ? (
         <div className="border-t border-line pt-4 text-xs text-mute">
-          <p className="font-semibold text-asphalt">Conturi locale de testare:</p>
+          <p className="font-semibold text-asphalt">{c.testTitle}</p>
           <p className="mt-1">
-            Candidat: <span className="font-mono text-asphalt">candidat@drumo.ro</span> /{" "}
+            {c.candidate} <span className="font-mono text-asphalt">candidat@drumo.ro</span> /{" "}
             <span className="font-mono text-asphalt">Candidat2026!</span>
           </p>
           <p>

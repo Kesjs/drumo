@@ -10,81 +10,18 @@ import {
 import { PublicHeader, PublicFooter } from "@/components/site-chrome";
 import { PageHero } from "@/components/page-hero";
 import { getCurrentUser } from "@/lib/data/store";
+import { getServerMessages } from "@/lib/i18n-server";
 import { LEGAL_ENTITY } from "@/lib/config";
 import { btnPrimary, btnGhostDark, btnGhostLight } from "@/lib/ui";
 
 export const metadata = { title: "Despre noi" };
 export const dynamic = "force-dynamic";
 
-const DIRECTOR = {
-  name: "Irina Ionescu",
-  role: "Director general PermiStart",
-  photo: "/media/team-irina.jpg",
-};
-
-const LEAD_MEMBER = {
-  name: "Ing. Radu Dumitrescu",
-  role: "Formator principal legislație rutieră",
-  photo: "/media/team-radu.jpg",
-  tag: "15 categorii · AM – DE",
-  bio: "Elaborează structura capitolelor, explicațiile juridice după OUG 195/2002 și scenariile foto reale pentru toate categoriile europene.",
-};
-
-const OTHER_MEMBERS = [
-  {
-    name: "Av. Gabriela Marinescu",
-    role: "Consilier juridic & Conformitate GDPR",
-    photo: "/media/team-gabriela.jpg",
-    tag: "Audit & KYC 30 zile",
-    bio: "Supraveghează transparența contractuală, politicile de rambursare și ștergerea automată a actelor de identitate la cel mult 30 de zile.",
-  },
-  {
-    name: "Elena Stănescu",
-    role: "Secretar general & Suport candidați",
-    photo: "/media/team-elena.jpg",
-    tag: "România & Diaspora",
-    bio: "Gestionează comunicarea directă în limba română cu candidații din țară și din străinătate, de la înscriere până la atestatul QR.",
-  },
-];
-
-const KEY_FIGURES = [
-  { value: "15", label: "Categorii europene (AM – DE) acoperite integral" },
-  { value: "100%", label: "Aliniere la OUG 195/2002 și HG 1391/2006" },
-  { value: "72h", label: "Termen maxim de emitere pentru atestatul cu cod QR" },
-  { value: "30 zile", label: "Retenție maximă KYC criptat înainte de ștergere" },
-];
-
-const PRINCIPLES = [
-  {
-    Icon: BanknotesIcon,
-    title: "Fără abonamente ascunse",
-    body: "Plătești o singură taxă stabilită în funcție de categoria aleasă (toate cele 15 categorii europene: AM, A1, A2, A, B1, B, BE, C1, C1E, C, CE, D1, D1E, D, DE), integral sau în 2–3 tranșe. Vezi suma exactă înainte de plată.",
-  },
-  {
-    Icon: BookOpenIcon,
-    title: "Pregătire reală, nu memorare mecanică",
-    body: "Motorul adaptiv revine asupra capitolelor unde apar greșeli, iar sala de examen devine accesibilă abia după promovarea evaluării globale.",
-  },
-  {
-    Icon: ScaleIcon,
-    title: "Onestitate juridică totală",
-    body: "Atestatul de reușită PermiStart confirmă pregătirea și evaluarea pe platformă; nu este prezentat drept permis de conducere și nu înlocuiește examenul oficial.",
-  },
-  {
-    Icon: LockClosedIcon,
-    title: "Protecția datelor conform GDPR",
-    body: "Documentele de identitate încărcate pentru verificarea KYC sunt stocate criptat cu acces restricționat și șterse automat la cel mult 30 de zile.",
-  },
-];
+const PRINCIPLE_ICONS = [BanknotesIcon, BookOpenIcon, ScaleIcon, LockClosedIcon] as const;
 
 function DirectorSignature() {
   return (
-    <svg
-      viewBox="0 0 180 48"
-      className="h-10 w-36 text-asphalt/80"
-      fill="none"
-      aria-hidden="true"
-    >
+    <svg viewBox="0 0 180 48" className="h-10 w-36 text-asphalt/80" fill="none" aria-hidden="true">
       <path
         d="M8 34C14 18 23 10 25 22C26 32 18 40 28 33C36 27 42 18 47 26C51 32 45 36 53 31C61 26 67 21 72 28C75 32 82 22 90 25C95 27 98 33 106 27C114 21 122 18 126 26C129 31 138 24 148 25C157 26 164 23 172 21"
         stroke="currentColor"
@@ -92,25 +29,42 @@ function DirectorSignature() {
         strokeLinecap="round"
         strokeLinejoin="round"
       />
-      <path
-        d="M14 39C48 34 102 31 164 33"
-        stroke="#F2B705"
-        strokeWidth="2"
-        strokeLinecap="round"
-      />
+      <path d="M14 39C48 34 102 31 164 33" stroke="#F2B705" strokeWidth="2" strokeLinecap="round" />
     </svg>
   );
 }
 
 export default async function AboutPage() {
-  const user = await getCurrentUser();
+  const [user, { t }] = await Promise.all([getCurrentUser(), getServerMessages()]);
+  const a = t.aboutPage;
+
+  const otherMembers = [
+    {
+      name: "Av. Gabriela Marinescu",
+      photo: "/media/team-gabriela.jpg",
+      ...a.members[0],
+    },
+    {
+      name: "Elena Stănescu",
+      photo: "/media/team-elena.jpg",
+      ...a.members[1],
+    },
+  ];
+
+  const keyFigures = [
+    { value: "15", label: t.statsBand.items[1] },
+    { value: "100%", label: t.statsBand.items[0] },
+    { value: `72${t.statsBand.hoursSuffix}`, label: t.statsBand.items[2] },
+    { value: `30${t.statsBand.daysSuffix}`, label: t.statsBand.items[3] },
+  ];
+
   return (
     <>
       <PublicHeader loggedIn={Boolean(user)} />
       <main>
         <PageHero
-          title="Construit pentru candidații care vor să înțeleagă drumul."
-          subtitle="PermiStart combină lecții structurate după Codul rutier din România (OUG 195/2002 și HG 1391/2006) cu fotografii reale de pe șoselele naționale și examen supravegheat."
+          title={a.heroTitle}
+          subtitle={a.heroSubtitle}
           image={{
             src: "/media/intrare-brasov-dn1.webp",
             alt: "Indicatoare rutiere reale pe DN1 la intrarea în Brașov",
@@ -119,10 +73,10 @@ export default async function AboutPage() {
           actions={
             <>
               <Link href="/categorii" className={btnPrimary}>
-                Vezi categoriile și prețurile
+                {a.heroCta1}
               </Link>
               <Link href="/contact" className={btnGhostDark}>
-                Contactează echipa
+                {a.heroCta2}
               </Link>
             </>
           }
@@ -135,32 +89,23 @@ export default async function AboutPage() {
               <div className="relative aspect-[4/5] bg-chalk lg:aspect-auto lg:min-h-[420px]">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
-                  src={DIRECTOR.photo}
-                  alt={`${DIRECTOR.name} — ${DIRECTOR.role}`}
+                  src="/media/team-irina.jpg"
+                  alt={`Irina Ionescu — ${a.directorRole}`}
                   className="h-full w-full object-cover object-top"
                 />
               </div>
 
               <div className="flex flex-col justify-center p-7 sm:p-10 lg:p-12">
                 <h2 className="font-cond text-3xl font-bold tracking-[-0.015em] text-asphalt sm:text-4xl">
-                  Despre noi
+                  {a.aboutHeading}
                 </h2>
-                <p className="mt-4 text-sm leading-relaxed text-mute sm:text-base">
-                  Pasionată de siguranța rutieră și de pregătirea temeinică a noilor șoferi,{" "}
-                  <strong className="font-semibold text-asphalt">{DIRECTOR.name}</strong> a coordonat lansarea
-                  platformei PermiStart cu un obiectiv clar: să ofere candidaților din România și din diaspora o
-                  pregătire teoretică ordonată pe capitole, ușor de urmărit și complet transparentă.
-                </p>
-                <p className="mt-4 text-sm leading-relaxed text-mute sm:text-base">
-                  Platforma acoperă integral toate cele 15 categorii europene — de la AM, A1, A2, A și B1, B, BE până la
-                  categoriile profesionale C1, C1E, C, CE, D1, D1E, D și DE — cu lecții foto reale, citire audio,
-                  evaluare adaptivă și atestat electronic verificabil prin cod QR.
-                </p>
+                <p className="mt-4 text-sm leading-relaxed text-mute sm:text-base">{a.directorP1}</p>
+                <p className="mt-4 text-sm leading-relaxed text-mute sm:text-base">{a.directorP2}</p>
 
                 <div className="mt-7 border-t border-line pt-5">
                   <DirectorSignature />
-                  <p className="mt-2 font-cond text-xl font-bold text-asphalt">{DIRECTOR.name}</p>
-                  <p className="text-sm text-mute">{DIRECTOR.role}</p>
+                  <p className="mt-2 font-cond text-xl font-bold text-asphalt">Irina Ionescu</p>
+                  <p className="text-sm text-mute">{a.directorRole}</p>
                 </div>
               </div>
             </article>
@@ -169,22 +114,18 @@ export default async function AboutPage() {
             <div className="mt-14">
               <div className="max-w-2xl">
                 <h2 className="font-cond text-3xl font-bold tracking-[-0.015em] text-asphalt sm:text-4xl">
-                  Membrii echipei
+                  {a.teamTitle}
                 </h2>
-                <p className="mt-2 text-base text-mute">
-                  Specialiștii care coordonează programa didactică, verificarea conformității GDPR și suportul zilnic
-                  pentru candidați.
-                </p>
+                <p className="mt-2 text-base text-mute">{a.teamSubtitle}</p>
               </div>
 
               <div className="mt-8 grid gap-5 lg:grid-cols-12">
-                {/* Left tall bento tile */}
                 <article className="group flex flex-col overflow-hidden rounded-xl border border-line bg-white shadow-card transition-shadow hover:shadow-lift lg:col-span-5">
                   <div className="aspect-[4/3] overflow-hidden bg-chalk lg:aspect-[5/4]">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img
-                      src={LEAD_MEMBER.photo}
-                      alt={`${LEAD_MEMBER.name} — ${LEAD_MEMBER.role}`}
+                      src="/media/team-radu.jpg"
+                      alt={`Ing. Radu Dumitrescu — ${a.leadRole}`}
                       loading="lazy"
                       className="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]"
                     />
@@ -192,18 +133,17 @@ export default async function AboutPage() {
                   <div className="flex flex-1 flex-col justify-between p-6">
                     <div>
                       <span className="inline-block rounded bg-chalk px-2.5 py-1 font-mono text-xs font-semibold text-asphalt">
-                        {LEAD_MEMBER.tag}
+                        {a.leadTag}
                       </span>
-                      <h3 className="mt-3 font-cond text-2xl font-bold text-asphalt">{LEAD_MEMBER.name}</h3>
-                      <p className="mt-0.5 font-mono text-xs font-semibold text-sign">{LEAD_MEMBER.role}</p>
-                      <p className="mt-3 text-sm leading-relaxed text-mute">{LEAD_MEMBER.bio}</p>
+                      <h3 className="mt-3 font-cond text-2xl font-bold text-asphalt">Ing. Radu Dumitrescu</h3>
+                      <p className="mt-0.5 font-mono text-xs font-semibold text-sign">{a.leadRole}</p>
+                      <p className="mt-3 text-sm leading-relaxed text-mute">{a.leadBio}</p>
                     </div>
                   </div>
                 </article>
 
-                {/* Right stacked horizontal bento tiles */}
                 <div className="grid gap-5 lg:col-span-7 lg:grid-rows-2">
-                  {OTHER_MEMBERS.map((member) => (
+                  {otherMembers.map((member) => (
                     <article
                       key={member.name}
                       className="group grid overflow-hidden rounded-xl border border-line bg-white shadow-card transition-shadow hover:shadow-lift sm:grid-cols-[200px_1fr]"
@@ -237,44 +177,28 @@ export default async function AboutPage() {
         <section className="border-b border-line bg-white py-16 sm:py-20">
           <div className="mx-auto max-w-4xl px-5">
             <h2 className="font-cond text-3xl font-bold tracking-[-0.015em] text-asphalt sm:text-4xl">
-              Experiență de învățare personalizată
+              {a.visionTitle}
             </h2>
 
             <blockquote className="mt-8 rounded-xl border border-line bg-chalk p-6 sm:p-8">
               <p aria-hidden="true" className="font-cond text-4xl font-bold leading-none text-sign">
                 „
               </p>
-              <p className="mt-2 text-base font-medium leading-relaxed text-asphalt sm:text-lg">
-                Codul rutier nu se stăpânește memorând mecanic variante izolate. Am construit PermiStart ca fiecare
-                candidat — fie că învață din România sau din diaspora — să parcurgă materia ordonat pe capitole, să
-                primească explicația articolului de lege și să intre în examen sigur pe deciziile lui.”
-              </p>
+              <p className="mt-2 text-base font-medium leading-relaxed text-asphalt sm:text-lg">{a.visionQuote}</p>
               <footer className="mt-4 flex flex-wrap items-center gap-2 text-sm text-mute">
-                <strong className="font-semibold text-asphalt">{DIRECTOR.name}</strong>
-                <span>· {DIRECTOR.role}</span>
+                <strong className="font-semibold text-asphalt">Irina Ionescu</strong>
+                <span>· {a.directorRole}</span>
               </footer>
             </blockquote>
 
             <div className="mt-8 grid gap-6 text-base leading-relaxed text-mute sm:grid-cols-2">
               <div className="space-y-2">
-                <h3 className="font-cond text-xl font-bold text-asphalt">
-                  Progres structurat, fără costuri ascunse
-                </h3>
-                <p className="text-sm leading-relaxed sm:text-base">
-                  Am reunit cursurile scrise și audio, indicatoarele fotografiate pe drumuri reale și evaluarea finală
-                  într-un singur parcurs. Din prima seară după prima tranșă ai acces complet la capitolele categoriei
-                  tale, de pe telefon sau desktop.
-                </p>
+                <h3 className="font-cond text-xl font-bold text-asphalt">{a.col1Title}</h3>
+                <p className="text-sm leading-relaxed sm:text-base">{a.col1Body}</p>
               </div>
               <div className="space-y-2">
-                <h3 className="font-cond text-xl font-bold text-asphalt">
-                  Evaluare adaptivă și trasabilitate QR
-                </h3>
-                <p className="text-sm leading-relaxed sm:text-base">
-                  Testarea adaptivă identifică subiectele unde mai apar ezitări și revine punctual asupra lor înaintea
-                  examenului final supravegheat. La final, primești un atestat electronic cu cod QR verificabil instant
-                  online.
-                </p>
+                <h3 className="font-cond text-xl font-bold text-asphalt">{a.col2Title}</h3>
+                <p className="text-sm leading-relaxed sm:text-base">{a.col2Body}</p>
               </div>
             </div>
           </div>
@@ -286,11 +210,11 @@ export default async function AboutPage() {
             <div className="flex flex-wrap items-center gap-3">
               <CheckBadgeIcon className="h-7 w-7 text-signal" aria-hidden="true" />
               <h2 className="font-cond text-3xl font-bold tracking-[-0.015em] text-white sm:text-4xl">
-                Reperele platformei PermiStart
+                {a.statsTitle}
               </h2>
             </div>
             <dl className="mt-8 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
-              {KEY_FIGURES.map((item) => (
+              {keyFigures.map((item) => (
                 <div key={item.label} className="border-t border-white/20 pt-5">
                   <dt className="font-cond text-4xl font-bold tabular-nums text-signal sm:text-5xl">{item.value}</dt>
                   <dd className="mt-2 max-w-[26ch] text-sm text-white/85">{item.label}</dd>
@@ -304,24 +228,24 @@ export default async function AboutPage() {
         <section className="mx-auto max-w-6xl px-5 py-16 sm:py-20">
           <div className="max-w-2xl">
             <h2 className="font-cond text-3xl font-bold tracking-[-0.015em] text-asphalt sm:text-4xl">
-              Principiile după care funcționăm
+              {a.principlesTitle}
             </h2>
-            <p className="mt-3 text-base text-mute">
-              Fiecare regulă de acces, de plată și de confidențialitate este transparentă dinaintea înscrierii și aplicată
-              strict pe server.
-            </p>
+            <p className="mt-3 text-base text-mute">{a.principlesSubtitle}</p>
           </div>
 
           <div className="mt-10 grid gap-px overflow-hidden rounded-xl border border-line bg-line md:grid-cols-2">
-            {PRINCIPLES.map(({ Icon, title, body }) => (
-              <div key={title} className="bg-white p-6 sm:p-8">
-                <span className="grid h-11 w-11 place-items-center rounded-lg bg-chalk text-asphalt">
-                  <Icon className="h-5 w-5" aria-hidden="true" />
-                </span>
-                <h3 className="mt-4 font-cond text-2xl font-bold text-asphalt">{title}</h3>
-                <p className="mt-2 max-w-[54ch] text-sm leading-relaxed text-mute sm:text-base">{body}</p>
-              </div>
-            ))}
+            {a.principles.map((p, idx) => {
+              const Icon = PRINCIPLE_ICONS[idx % PRINCIPLE_ICONS.length];
+              return (
+                <div key={p.title} className="bg-white p-6 sm:p-8">
+                  <span className="grid h-11 w-11 place-items-center rounded-lg bg-chalk text-asphalt">
+                    <Icon className="h-5 w-5" aria-hidden="true" />
+                  </span>
+                  <h3 className="mt-4 font-cond text-2xl font-bold text-asphalt">{p.title}</h3>
+                  <p className="mt-2 max-w-[54ch] text-sm leading-relaxed text-mute sm:text-base">{p.body}</p>
+                </div>
+              );
+            })}
           </div>
         </section>
 
@@ -330,18 +254,15 @@ export default async function AboutPage() {
           <div className="mx-auto grid max-w-6xl gap-10 px-5 lg:grid-cols-[0.55fr_0.45fr] lg:items-center">
             <div>
               <h2 className="font-cond text-3xl font-bold tracking-[-0.015em] text-asphalt sm:text-4xl">
-                Operator și transparență juridică
+                {a.operatorTitle}
               </h2>
-              <p className="mt-3 max-w-[58ch] text-base text-mute">
-                Platforma este operată din Uniunea Europeană, cu procesarea plăților securizată prin Stripe și
-                stocarea datelor conform legislației europene privind protecția datelor.
-              </p>
+              <p className="mt-3 max-w-[58ch] text-base text-mute">{a.operatorSubtitle}</p>
               <div className="mt-6 flex flex-wrap gap-3">
                 <Link href="/inscriere" className={btnPrimary}>
-                  Începe înscrierea
+                  {t.nav.startSignup}
                 </Link>
                 <Link href="/confidentialitate" className={btnGhostLight}>
-                  <span>Politica de confidențialitate</span>
+                  <span>{a.privacyCta}</span>
                   <ArrowUpRightIcon className="h-4 w-4" aria-hidden="true" />
                 </Link>
               </div>

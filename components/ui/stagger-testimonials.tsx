@@ -4,10 +4,11 @@ import React, { useEffect, useRef, useState } from "react";
 import { ChevronLeft, ChevronRight, Star } from "lucide-react";
 import { cn } from "@/lib/utils";
 import type { Testimonial } from "@/lib/testimonials";
+import { useI18n } from "@/components/i18n-provider";
 
 const SQRT_5000 = Math.sqrt(5000);
 
-function StarRating({ rating, isCenter }: { rating: number; isCenter: boolean }) {
+function StarRating({ rating, isCenter, label }: { rating: number; isCenter: boolean; label: string }) {
   const formatted = rating.toFixed(1).replace(".", ",");
   const fillClass = isCenter ? "fill-signal text-signal" : "fill-amber-500 text-amber-500";
   const emptyClass = isCenter ? "text-white/25" : "text-mute/35";
@@ -15,7 +16,7 @@ function StarRating({ rating, isCenter }: { rating: number; isCenter: boolean })
   return (
     <div
       className="flex shrink-0 items-center gap-1.5"
-      aria-label={`Notă ${formatted} din 5`}
+      aria-label={label}
       title={`${formatted} / 5`}
     >
       <div className="flex items-center gap-0.5" aria-hidden="true">
@@ -61,9 +62,11 @@ const TestimonialCard: React.FC<TestimonialCardProps> = ({
   cardWidth,
   cardHeight,
 }) => {
+  const { t } = useI18n();
   const isCenter = position === 0;
   const hiddenOutOfDeck = Math.abs(position) > 3;
   const compactScore = testimonial.score.replace(/\s*\/\s*/, "/");
+  const ratingLabel = t.testimonialsSection.ratingOutOf.replace("{{rating}}", testimonial.rating.toFixed(1));
 
   return (
     <button
@@ -153,13 +156,14 @@ const TestimonialCard: React.FC<TestimonialCardProps> = ({
           {" · "}
           <span className="font-mono text-xs">{testimonial.location}</span>
         </div>
-        <StarRating rating={testimonial.rating} isCenter={isCenter} />
+        <StarRating rating={testimonial.rating} isCenter={isCenter} label={ratingLabel} />
       </div>
     </button>
   );
 };
 
 export function StaggerTestimonials({ items }: { items: Testimonial[] }) {
+  const { t } = useI18n();
   const [isDesktop, setIsDesktop] = useState(true);
   const [activeIndex, setActiveIndex] = useState(0);
   const touchStartX = useRef<number | null>(null);
@@ -243,7 +247,7 @@ export function StaggerTestimonials({ items }: { items: Testimonial[] }) {
             "hover:border-asphalt hover:bg-signal hover:text-asphalt",
             "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sign focus-visible:ring-offset-2",
           )}
-          aria-label="Mărturia anterioară"
+          aria-label={t.testimonialsSection.prev}
         >
           <ChevronLeft className="h-5 w-5" aria-hidden="true" />
         </button>
@@ -258,7 +262,7 @@ export function StaggerTestimonials({ items }: { items: Testimonial[] }) {
             "hover:border-asphalt hover:bg-signal hover:text-asphalt",
             "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sign focus-visible:ring-offset-2",
           )}
-          aria-label="Mărturia următoare"
+          aria-label={t.testimonialsSection.next}
         >
           <ChevronRight className="h-5 w-5" aria-hidden="true" />
         </button>

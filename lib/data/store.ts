@@ -188,6 +188,11 @@ export interface ContactMessageRecord {
   id: string;
   name: string;
   email: string;
+  phone?: string | null;
+  country?: string | null;
+  address?: string | null;
+  profession?: string | null;
+  category_code?: string | null;
   topic: string;
   message: string;
   created_at: string;
@@ -440,7 +445,7 @@ async function mutateLocalDb<T>(fn: (db: LocalDb) => Promise<T> | T): Promise<T>
       try {
         const svc = createSupabaseService();
         if (svc) {
-          await svc.from("app_config").upsert(
+          const { error: upsertErr } = await svc.from("app_config").upsert(
             {
               key: "runtime_state_v1",
               value: db,
@@ -448,9 +453,12 @@ async function mutateLocalDb<T>(fn: (db: LocalDb) => Promise<T> | T): Promise<T>
             },
             { onConflict: "key" },
           );
+          if (upsertErr) {
+            console.error("[supabase] app_config upsert failed:", upsertErr.message);
+          }
         }
-      } catch {
-        // Ignore transient network error while keeping local snapshot consistent
+      } catch (err) {
+        console.error("[supabase] app_config upsert threw:", err);
       }
     }
   };
@@ -1595,17 +1603,60 @@ export async function adminUpdateConfig(adminId: string, patch: Partial<LocalDb[
   });
 }
 
-export async function saveContactMessage(input: { name: string; email: string; topic: string; message: string }) {
-  return mutateLocalDb((db) => {
-    const msg: ContactMessageRecord = {
+export async function saveContactMessage(input: {
+  name: string;
+  email: string;
+  topic: string;
+  message: string;
+  phone?: string;
+  country?: string;
+  address?: string;
+  profession?: string;
+  categoryCode?: string;
+}) {
+  const msg = await mutateLocalDb((db) => {
+    const record: ContactMessageRecord = {
       id: `msg-${crypto.randomUUID().slice(0, 8)}`,
       name: input.name.trim(),
       email: input.email.trim(),
+      phone: input.phone?.trim() || null,
+      country: input.country?.trim() || null,
+      address: input.address?.trim() || null,
+      profession: input.profession?.trim() || null,
+      category_code: input.categoryCode?.trim() || null,
       topic: input.topic.trim(),
       message: input.message.trim(),
       created_at: new Date().toISOString(),
     };
-    db.contact_messages.unshift(msg);
-    return msg;
+    db.contact_messages.unshift(record);
+    return record;
   });
+
+  if (isSupabaseConfigured()) {
+    try {
+      const svc = createSupabaseService();
+      if (svc) {
+        const { error } = await svc.from("contact_messages").insert({
+          id: msg.id,
+          name: msg.name,
+          email: msg.email,
+          phone: msg.phone ?? null,
+          country: msg.country ?? null,
+          address: msg.address ?? null,
+          profession: msg.profession ?? null,
+          category_code: msg.category_code ?? null,
+          topic: msg.topic,
+          message: msg.message,
+          created_at: msg.created_at,
+        });
+        if (error && !error.message.includes("does not exist")) {
+          console.warn("[supabase] contact_messages insert:", error.message);
+        }
+      }
+    } catch {
+      // Fallback already persisted inside runtime_state_v1
+    }
+  }
+
+  return msg;
 }

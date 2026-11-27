@@ -1,22 +1,16 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { CheckCircleIcon, ShieldCheckIcon } from "@heroicons/react/24/outline";
 import { Button, FieldCheckbox, FieldInput, FieldLabel, FieldSelect, NoticeBox } from "@/components/ui/primitives";
 import { useToast } from "@/components/ui/toast";
+import { useI18n } from "@/components/i18n-provider";
 import { EU_COUNTRIES } from "@/lib/config";
 import type { SeedCategory } from "@/lib/data/seed-content";
 import { feeFor, formatMoney, suggestedSchedule, type Currency } from "@/lib/domain/money";
 
 type FieldKey = "fullName" | "email" | "phone" | "address" | "profession" | "message" | "consent";
-
-const REQUEST_TOPICS = [
-  "Înscriere pregătire teoretică + evaluare online",
-  "Pregătire completă în limba română (Diaspora)",
-  "Informații plată în 2–3 tranșe și acces capitole",
-  "Altă solicitare privind categoriile AM–DE",
-];
 
 export function SignupForm({
   categories,
@@ -25,6 +19,8 @@ export function SignupForm({
   categories: SeedCategory[];
   initialCategoryCode?: string;
 }) {
+  const { locale, t } = useI18n();
+  const s = t.signupPage;
   const toast = useToast();
   const [fullName, setFullName] = useState("");
   const [email, setEmail] = useState("");
@@ -35,7 +31,7 @@ export function SignupForm({
   const [categoryCode, setCategoryCode] = useState(
     categories.find((c) => c.code === initialCategoryCode)?.code ?? "B",
   );
-  const [topic, setTopic] = useState(REQUEST_TOPICS[0]);
+  const [topic, setTopic] = useState(s.topics[0]);
   const [currency, setCurrency] = useState<Currency>("EUR");
   const [message, setMessage] = useState("");
   const [consent, setConsent] = useState(false);
@@ -43,6 +39,10 @@ export function SignupForm({
   const [error, setError] = useState<string | null>(null);
   const [submittedId, setSubmittedId] = useState<string | null>(null);
   const [fieldErrors, setFieldErrors] = useState<Partial<Record<FieldKey, string>>>({});
+
+  useEffect(() => {
+    setTopic(s.topics[0]);
+  }, [locale, s.topics]);
 
   const selectedCat = categories.find((c) => c.code === categoryCode) ?? categories[0];
   const fees = feeFor(selectedCat, currency);
@@ -60,28 +60,14 @@ export function SignupForm({
 
   function validateFields(): Partial<Record<FieldKey, string>> {
     const errs: Partial<Record<FieldKey, string>> = {};
-    if (fullName.trim().length < 3) {
-      errs.fullName = "Introdu numele complet (minim 3 caractere).";
-    }
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email.trim())) {
-      errs.email = "Introdu o adresă de e-mail validă (ex. nume@exemplu.ro).";
-    }
+    if (fullName.trim().length < 3) errs.fullName = `${s.fullName} (min. 3)`;
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email.trim())) errs.email = `${s.email} (invalid)`;
     const digits = phone.replace(/[^0-9]/g, "");
-    if (digits.length < 8 || digits.length > 15) {
-      errs.phone = "Introdu un număr de telefon valid (ex. +40 722 000 000).";
-    }
-    if (address.trim().length < 4) {
-      errs.address = "Introdu orașul sau adresa de domiciliu.";
-    }
-    if (profession.trim().length < 2) {
-      errs.profession = "Introdu profesia sau domeniul tău.";
-    }
-    if (message.trim().length < 10) {
-      errs.message = "Scrie câteva detalii despre cererea ta (minim 10 caractere).";
-    }
-    if (!consent) {
-      errs.consent = "Bifează acordul pentru Termeni și Politica de confidențialitate.";
-    }
+    if (digits.length < 8 || digits.length > 15) errs.phone = s.phonePh;
+    if (address.trim().length < 4) errs.address = s.addressPh;
+    if (profession.trim().length < 2) errs.profession = s.professionPh;
+    if (message.trim().length < 10) errs.message = `${s.message} (min. 10)`;
+    if (!consent) errs.consent = `${s.consentBefore} ${s.terms}`;
     return errs;
   }
 
@@ -93,8 +79,8 @@ export function SignupForm({
 
     if (Object.keys(errs).length > 0) {
       const firstKey = Object.keys(errs)[0] as FieldKey;
-      const msg = errs[firstKey] || "Verifică datele introduse.";
-      toast.error(msg, "Date incomplete");
+      const msg = errs[firstKey] || "Check form fields.";
+      toast.error(msg, s.title);
       document.getElementById(`in-${firstKey}`)?.focus();
       return;
     }
@@ -112,29 +98,37 @@ export function SignupForm({
           address: address.trim(),
           profession: profession.trim(),
           categoryCode,
-          topic: `[Cerere ${categoryCode}] ${topic}`,
+          topic: `[${categoryCode}] ${topic}`,
           message: message.trim(),
+          locale,
         }),
       });
       const data = await res.json();
       if (!res.ok) {
-        const msg = data.error || "Trimiterea cererii nu a reușit.";
+        const msg = data.error || "Error";
         setError(msg);
-        toast.error(msg, "Eroare la trimitere");
+        toast.error(msg);
       } else {
         setSubmittedId(data.id);
-        toast.success("Cererea ta de înscriere a fost înregistrată.", "Cerere trimisă");
+        toast.success(s.successTitle);
       }
     } catch {
-      const msg = "Eroare de rețea. Verifică conexiunea și încearcă din nou.";
+      const msg = "Network error";
       setError(msg);
-      toast.error(msg, "Conexiune întreruptă");
+      toast.error(msg);
     } finally {
       setLoading(false);
     }
   }
 
   if (submittedId) {
+    const bodyText = s.successBody
+      .replace("{{name}}", fullName)
+      .replace("{{category}}", selectedCat.name_ro)
+      .replace("{{country}}", countryLabel)
+      .replace("{{email}}", email)
+      .replace("{{phone}}", phone);
+
     return (
       <div className="mx-auto max-w-2xl rounded-xl border-2 border-asphalt bg-surface p-8 text-asphalt shadow-card">
         <div className="flex items-center gap-3">
@@ -142,23 +136,19 @@ export function SignupForm({
             <CheckCircleIcon className="h-6 w-6" aria-hidden="true" />
           </span>
           <div>
-            <h2 className="font-cond text-3xl font-bold">Cerere înregistrată cu succes</h2>
-            <p className="font-mono text-xs text-mute">Referință: {submittedId}</p>
+            <h2 className="font-cond text-3xl font-bold">{s.successTitle}</h2>
+            <p className="font-mono text-xs text-mute">
+              {s.successRef}: {submittedId}
+            </p>
           </div>
         </div>
-        <p className="mt-5 text-sm leading-relaxed text-mute sm:text-base">
-          Mulțumim, <strong className="font-semibold text-asphalt">{fullName}</strong>. Solicitarea ta pentru{" "}
-          <strong className="font-semibold text-asphalt">{selectedCat.name_ro}</strong> ({countryLabel}) a ajuns la
-          echipa PermiStart. Vei primi un răspuns pe <span className="font-mono text-asphalt">{email}</span> sau la{" "}
-          <span className="font-mono text-asphalt">{phone}</span> în cel mult 24 de ore lucrătoare cu pașii de acces și
-          opțiunile de plată în tranșe — fără nicio taxă percepută acum.
-        </p>
+        <p className="mt-5 text-sm leading-relaxed text-mute sm:text-base">{bodyText}</p>
         <div className="mt-7 flex flex-wrap gap-3">
           <Link
             href="/categorii"
             className="inline-flex min-h-[44px] items-center rounded bg-asphalt px-5 py-2.5 text-sm font-semibold text-white hover:bg-ink"
           >
-            Înapoi la categorii
+            {s.backCategories}
           </Link>
           <button
             type="button"
@@ -168,7 +158,7 @@ export function SignupForm({
             }}
             className="inline-flex min-h-[44px] items-center rounded border border-line bg-chalk px-5 py-2.5 text-sm font-semibold text-asphalt hover:bg-white"
           >
-            Trimite o altă cerere
+            {s.sendAnother}
           </button>
         </div>
       </div>
@@ -182,7 +172,7 @@ export function SignupForm({
 
         <div className="grid gap-4 sm:grid-cols-2">
           <div>
-            <FieldLabel htmlFor="in-fullName">Nume complet</FieldLabel>
+            <FieldLabel htmlFor="in-fullName">{s.fullName}</FieldLabel>
             <FieldInput
               id="in-fullName"
               value={fullName}
@@ -191,14 +181,14 @@ export function SignupForm({
                 setFullName(e.target.value);
                 clearFieldError("fullName");
               }}
-              placeholder="ex. Andrei Popescu"
+              placeholder={s.fullNamePh}
               className="mt-1.5"
             />
             {fieldErrors.fullName ? <p className="mt-1 text-xs font-medium text-danger">{fieldErrors.fullName}</p> : null}
           </div>
 
           <div>
-            <FieldLabel htmlFor="in-email">Adresă de e-mail</FieldLabel>
+            <FieldLabel htmlFor="in-email">{s.email}</FieldLabel>
             <FieldInput
               id="in-email"
               type="email"
@@ -208,7 +198,7 @@ export function SignupForm({
                 setEmail(e.target.value);
                 clearFieldError("email");
               }}
-              placeholder="nume@exemplu.ro"
+              placeholder={s.emailPh}
               className="mt-1.5"
             />
             {fieldErrors.email ? <p className="mt-1 text-xs font-medium text-danger">{fieldErrors.email}</p> : null}
@@ -217,7 +207,7 @@ export function SignupForm({
 
         <div className="grid gap-4 sm:grid-cols-2">
           <div>
-            <FieldLabel htmlFor="in-phone">Telefon</FieldLabel>
+            <FieldLabel htmlFor="in-phone">{s.phone}</FieldLabel>
             <FieldInput
               id="in-phone"
               type="tel"
@@ -227,20 +217,15 @@ export function SignupForm({
                 setPhone(e.target.value);
                 clearFieldError("phone");
               }}
-              placeholder="ex. +40 722 000 000"
+              placeholder={s.phonePh}
               className="mt-1.5"
             />
             {fieldErrors.phone ? <p className="mt-1 text-xs font-medium text-danger">{fieldErrors.phone}</p> : null}
           </div>
 
           <div>
-            <FieldLabel htmlFor="in-country">Țara de reședință</FieldLabel>
-            <FieldSelect
-              id="in-country"
-              value={country}
-              onChange={(e) => setCountry(e.target.value)}
-              className="mt-1.5"
-            >
+            <FieldLabel htmlFor="in-country">{s.country}</FieldLabel>
+            <FieldSelect id="in-country" value={country} onChange={(e) => setCountry(e.target.value)} className="mt-1.5">
               {EU_COUNTRIES.map((c) => (
                 <option key={c.code} value={c.code}>
                   {c.name}
@@ -252,7 +237,7 @@ export function SignupForm({
 
         <div className="grid gap-4 sm:grid-cols-2">
           <div>
-            <FieldLabel htmlFor="in-address">Adresă de domiciliu</FieldLabel>
+            <FieldLabel htmlFor="in-address">{s.address}</FieldLabel>
             <FieldInput
               id="in-address"
               value={address}
@@ -261,14 +246,14 @@ export function SignupForm({
                 setAddress(e.target.value);
                 clearFieldError("address");
               }}
-              placeholder="Oraș, stradă sau țară"
+              placeholder={s.addressPh}
               className="mt-1.5"
             />
             {fieldErrors.address ? <p className="mt-1 text-xs font-medium text-danger">{fieldErrors.address}</p> : null}
           </div>
 
           <div>
-            <FieldLabel htmlFor="in-profession">Profesie</FieldLabel>
+            <FieldLabel htmlFor="in-profession">{s.profession}</FieldLabel>
             <FieldInput
               id="in-profession"
               value={profession}
@@ -277,7 +262,7 @@ export function SignupForm({
                 setProfession(e.target.value);
                 clearFieldError("profession");
               }}
-              placeholder="ex. Șofer, student, tehnician"
+              placeholder={s.professionPh}
               className="mt-1.5"
             />
             {fieldErrors.profession ? (
@@ -288,7 +273,7 @@ export function SignupForm({
 
         <div className="grid gap-4 sm:grid-cols-2">
           <div>
-            <FieldLabel htmlFor="in-category">Categoria de permis dorită</FieldLabel>
+            <FieldLabel htmlFor="in-category">{s.category}</FieldLabel>
             <FieldSelect
               id="in-category"
               value={categoryCode}
@@ -304,11 +289,11 @@ export function SignupForm({
           </div>
 
           <div>
-            <FieldLabel htmlFor="in-topic">Obiectul cererii</FieldLabel>
+            <FieldLabel htmlFor="in-topic">{s.topic}</FieldLabel>
             <FieldSelect id="in-topic" value={topic} onChange={(e) => setTopic(e.target.value)} className="mt-1.5">
-              {REQUEST_TOPICS.map((t) => (
-                <option key={t} value={t}>
-                  {t}
+              {s.topics.map((item) => (
+                <option key={item} value={item}>
+                  {item}
                 </option>
               ))}
             </FieldSelect>
@@ -316,7 +301,7 @@ export function SignupForm({
         </div>
 
         <div>
-          <FieldLabel htmlFor="in-message">Mesaj și detalii suplimentare</FieldLabel>
+          <FieldLabel htmlFor="in-message">{s.message}</FieldLabel>
           <textarea
             id="in-message"
             rows={4}
@@ -326,7 +311,7 @@ export function SignupForm({
               setMessage(e.target.value);
               clearFieldError("message");
             }}
-            placeholder="Scrie categoria vizată, dacă preferi plata în tranșe sau programul tău de studiu..."
+            placeholder={s.messagePh}
             className="mt-1.5 w-full rounded border border-line bg-white px-3 py-2 text-sm text-asphalt transition-colors focus:border-asphalt focus:outline-none"
           />
           {fieldErrors.message ? <p className="mt-1 text-xs font-medium text-danger">{fieldErrors.message}</p> : null}
@@ -344,13 +329,13 @@ export function SignupForm({
               className="mt-0.5"
             />
             <span>
-              Am citit și accept{" "}
+              {s.consentBefore}{" "}
               <Link href="/termeni" className="font-semibold text-sign underline underline-offset-2">
-                Termenii și condițiile
+                {s.terms}
               </Link>{" "}
-              și{" "}
+              {s.and}{" "}
               <Link href="/confidentialitate" className="font-semibold text-sign underline underline-offset-2">
-                Politica de confidențialitate (GDPR)
+                {s.privacy}
               </Link>
               .
             </span>
@@ -359,15 +344,14 @@ export function SignupForm({
         </div>
 
         <Button type="submit" disabled={loading} className="w-full">
-          {loading ? "Se trimite cererea..." : "Trimite cererea de înscriere"}
+          {loading ? s.submitting : s.submit}
         </Button>
       </form>
 
-      {/* Transparent tariff & pre-registration summary */}
       <aside className="space-y-5 lg:sticky lg:top-24 lg:self-start">
         <div className="rounded-xl border border-line bg-asphalt p-6 text-white">
           <div className="flex items-center justify-between gap-2">
-            <span className="font-mono text-xs font-semibold text-signal">Rezumat tarif</span>
+            <span className="font-mono text-xs font-semibold text-signal">{s.summaryTitle}</span>
             <div className="inline-flex rounded border border-white/20 p-0.5 text-xs">
               {(["EUR", "RON"] as const).map((curr) => (
                 <button
@@ -389,20 +373,23 @@ export function SignupForm({
 
           <dl className="mt-5 space-y-3 border-t border-white/15 pt-4 text-sm">
             <div className="flex items-baseline justify-between gap-2">
-              <dt className="text-white/75">Taxă totală pregătire</dt>
+              <dt className="text-white/75">{s.totalFee}</dt>
               <dd className="font-cond text-3xl font-bold tabular-nums text-signal">
                 {formatMoney(fees.total, currency)}
               </dd>
             </div>
             <div className="flex items-baseline justify-between gap-2 text-xs">
-              <dt className="text-white/70">Sau în {schedule.length} tranșe, de la</dt>
-              <dd className="font-mono font-semibold text-white">{formatMoney(fees.minFirst, currency)} prima tranșă</dd>
+              <dt className="text-white/70">{s.installments.replace("{{n}}", String(schedule.length))}</dt>
+              <dd className="font-mono font-semibold text-white">
+                {formatMoney(fees.minFirst, currency)} {s.firstInstallment}
+              </dd>
             </div>
             <div className="flex items-baseline justify-between gap-2 text-xs">
-              <dt className="text-white/70">Examen teoretic online</dt>
+              <dt className="text-white/70">{s.examOnline}</dt>
               <dd className="font-mono text-white">
-                {selectedCat.exam_question_count} întrebări · prag {selectedCat.exam_pass_mark}/
-                {selectedCat.exam_question_count}
+                {s.examSpec
+                  .replaceAll("{{q}}", String(selectedCat.exam_question_count))
+                  .replace("{{pass}}", String(selectedCat.exam_pass_mark))}
               </dd>
             </div>
           </dl>
@@ -411,12 +398,9 @@ export function SignupForm({
         <div className="rounded-xl border border-line bg-white p-5 text-xs leading-relaxed text-mute">
           <div className="flex items-center gap-2 font-semibold text-asphalt">
             <ShieldCheckIcon className="h-5 w-5 text-sign" aria-hidden="true" />
-            <span>Fără plată online obligatorie la înscriere</span>
+            <span>{s.noImmediateTitle}</span>
           </div>
-          <p className="mt-2">
-            Acest formular trimite cererea ta de înscriere către echipa PermiStart. Confirmăm eligibilitatea și
-            modalitatea de plată dorită înainte de activarea accesului.
-          </p>
+          <p className="mt-2">{s.noImmediateBody}</p>
         </div>
       </aside>
     </div>

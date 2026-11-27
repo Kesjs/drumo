@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
 import { saveContactMessage } from "@/lib/data/store";
+import { sendContactNotificationEmail } from "@/lib/email";
 
 const Schema = z.object({
   name: z.string().min(2).max(100),
@@ -12,6 +13,7 @@ const Schema = z.object({
   address: z.string().max(200).optional(),
   profession: z.string().max(120).optional(),
   categoryCode: z.string().max(10).optional(),
+  locale: z.enum(["ro", "fr", "en", "es"]).optional(),
 });
 
 export async function POST(req: Request) {
@@ -24,7 +26,7 @@ export async function POST(req: Request) {
     );
   }
 
-  const { name, email, topic, message, phone, country, address, profession, categoryCode } = parsed.data;
+  const { name, email, topic, message, phone, country, address, profession, categoryCode, locale } = parsed.data;
   const metaLines = [
     categoryCode ? `Categorie: ${categoryCode}` : null,
     phone ? `Telefon: ${phone}` : null,
@@ -34,6 +36,31 @@ export async function POST(req: Request) {
   ].filter(Boolean);
 
   const enrichedMessage = metaLines.length > 0 ? `${metaLines.join(" | ")}\n\n${message}` : message;
-  const saved = await saveContactMessage({ name, email, topic, message: enrichedMessage });
-  return NextResponse.json({ ok: true, id: saved.id });
+  const saved = await saveContactMessage({
+    name,
+    email,
+    topic,
+    message: enrichedMessage,
+    phone,
+    country,
+    address,
+    profession,
+    categoryCode,
+  });
+
+  const mail = await sendContactNotificationEmail({
+    id: saved.id,
+    name,
+    email,
+    phone,
+    country,
+    address,
+    profession,
+    categoryCode,
+    topic,
+    message,
+    locale,
+  });
+
+  return NextResponse.json({ ok: true, id: saved.id, emailDelivered: mail.delivered });
 }

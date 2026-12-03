@@ -102,7 +102,7 @@ export function PublicHeader({
         }`}
       >
         <Link href="/" aria-label={`PermiStart — ${t.brandTagline}`} className={`shrink-0 transition-colors ${tone}`}>
-          <Logo className="h-9 sm:h-10" />
+          <Logo className="h-9 sm:h-10" onDark={!solid} />
         </Link>
 
         <nav ref={navRef} aria-label={t.nav.platform} className="hidden items-center gap-5 whitespace-nowrap text-sm lg:flex">
@@ -386,7 +386,7 @@ export function PublicFooter() {
           {/* Brand & contact column */}
           <motion.div {...col(0)} className="space-y-3">
             <Link href="/" aria-label="PermiStart" className="inline-block text-white">
-              <Logo className="h-11" tagline={false} />
+              <Logo className="h-11" tagline={false} onDark />
             </Link>
             <p className="max-w-[36ch] pt-1 text-chalk/85">{t.footer.tagline}</p>
             <div className="space-y-1 text-xs text-chalk/65">

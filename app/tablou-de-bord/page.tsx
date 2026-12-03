@@ -46,7 +46,7 @@ export default async function DashboardPage() {
           </div>
           <Link
             href={snap.access.examUnlocked ? "/examen/briefing" : "/plata"}
-            className="inline-flex min-h-[44px] items-center rounded border-2 border-asphalt bg-signal px-5 py-2 text-sm font-semibold text-asphalt hover:bg-[#e0a900]"
+            className="inline-flex min-h-[44px] items-center rounded-lg bg-signal px-5 py-2 text-sm font-semibold text-white hover:bg-signal-deep"
           >
             {snap.access.examUnlocked
               ? "Mergi la examen"

@@ -1,16 +1,16 @@
 ---
 name: Drumo
-description: Administratif moderne — platformă de pregătire și examinare teoretică auto pentru România.
+description: Moderne & vivant — platformă de pregătire și examinare teoretică auto.
 colors:
-  asphalt: "#18202b"
-  chalk: "#f5f6f3"
+  asphalt: "#0f172a"
+  chalk: "#f8fafc"
   surface: "#ffffff"
-  signal: "#f2b705"
-  sign: "#0b4ea2"
-  line: "#d9dcd6"
-  mute: "#4a5461"
-  ok: "#1f7a4d"
-  danger: "#b42318"
+  signal: "#1d4ed8"
+  sign: "#2563eb"
+  line: "#e2e8f0"
+  mute: "#475569"
+  ok: "#15803d"
+  danger: "#b91c1c"
 typography:
   display:
     fontFamily: "IBM Plex Sans Condensed, IBM Plex Sans, sans-serif"
@@ -58,9 +58,9 @@ spacing:
 components:
   button-primary:
     backgroundColor: "{colors.signal}"
-    textColor: "{colors.asphalt}"
+    textColor: "#ffffff"
     typography: "{typography.label}"
-    rounded: "{rounded.sm}"
+    rounded: "{rounded.md}"
     padding: "14px 24px"
   button-secondary:
     backgroundColor: "transparent"

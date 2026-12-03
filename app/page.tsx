@@ -1,15 +1,13 @@
 import { PublicHeader, PublicFooter } from "@/components/site-chrome";
 import {
   Hero,
-  ServiceForWho,
-  Categories,
+  HomeVideoSection,
+  About,
+  Benefits,
+  HowItWorks,
   Journey,
   StatsBand,
-  Exam,
-  Payment,
-  Certificate,
   Testimonials,
-  Faq,
   FinalCta,
 } from "@/components/landing";
 import { ScrollProgress } from "@/components/motion-kit";
@@ -25,15 +23,13 @@ export default async function HomePage() {
       <PublicHeader loggedIn={Boolean(user)} overlay />
       <main>
         <Hero />
-        <ServiceForWho />
-        <Categories />
+        <HomeVideoSection />
+        <About />
+        <Benefits />
+        <HowItWorks />
         <Journey />
         <StatsBand />
-        <Exam />
-        <Payment />
-        <Certificate />
         <Testimonials />
-        <Faq />
         <FinalCta />
       </main>
       <PublicFooter />

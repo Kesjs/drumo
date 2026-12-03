@@ -49,7 +49,7 @@ export default async function CertificatePage() {
             </p>
             <Link
               href="/examen/briefing"
-              className="mt-4 inline-flex min-h-[40px] items-center rounded border-2 border-asphalt bg-signal px-4 text-xs font-semibold text-asphalt"
+              className="mt-4 inline-flex min-h-[40px] items-center rounded-lg bg-signal px-4 text-xs font-semibold text-white hover:bg-signal-deep"
             >
               Verifică accesul la examen
             </Link>
@@ -103,7 +103,7 @@ export default async function CertificatePage() {
                       {cert.status !== "held" && cert.status !== "revoked" ? (
                         <a
                           href={`/api/certificates/${encodeURIComponent(cert.public_code)}/pdf`}
-                          className="inline-flex min-h-[40px] items-center rounded border-2 border-asphalt bg-signal px-4 text-xs font-semibold text-asphalt"
+                          className="inline-flex min-h-[40px] items-center rounded-lg bg-signal px-4 text-xs font-semibold text-white hover:bg-signal-deep"
                         >
                           Descarcă PDF
                         </a>

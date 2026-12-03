@@ -1,5 +1,6 @@
 {
   "brand": "PermiStart",
+  "brandTagline": "examen auto online",
   "locale": "ro-RO",
   "nav": {
     "categories": "Categorii",
@@ -34,11 +35,60 @@
     "platformCol": "Platformă",
     "infoCol": "Informații",
     "legalCol": "Documente legale",
+    "linksCol": "Linkuri rapide",
     "terms": "Termeni și condiții",
     "privacy": "Confidențialitate (GDPR)",
     "cookies": "Cookie-uri",
     "refunds": "Politica de rambursare",
+    "ctaBannerTitle": "Ai întrebări? Echipa noastră îți răspunde 24/7.",
+    "ctaBannerBtn": "Contactează-ne",
+    "newsletterTitle": "Newsletter",
+    "newsletterDesc": "Primește noutăți despre cursuri, legislație și sesiunile de pregătire.",
+    "newsletterPlaceholder": "Adresa ta de e-mail",
+    "newsletterBtn": "Abonare",
+    "newsletterSuccess": "Abonare confirmată!",
+    "newsletterError": "Introdu o adresă de e-mail validă.",
+    "copyright": "© PermiStart 2026",
     "disclaimer": "Atestatul de reușită PermiStart confirmă rezultatul obținut pe platformă. Nu este permis de conducere și nu înlocuiește examenul oficial organizat de autoritățile competente."
+  },
+  "floating": {
+    "backToTop": "Înapoi sus",
+    "whatsapp": "Scrie-ne pe WhatsApp"
+  },
+  "paymentBadges": {
+    "ariaLabel": "Metode de plată acceptate",
+    "processedBy": "Procesat securizat prin",
+    "autoReceipt": "Chitanță automată pe e-mail"
+  },
+  "heroSlides": [
+    {
+      "badge": "Pregătire auto online",
+      "title": "Code rutier și examen online, simplu și clar.",
+      "subtitle": "Lecții cu fotografii reale, audio și test supravegheat, în ritmul tău.",
+      "ctaPrimary": "Vezi categoriile și prețurile",
+      "ctaSecondary": "Începe înscrierea"
+    },
+    {
+      "badge": "Categoriile A · B · C · D",
+      "title": "Toate categoriile europene, tarife afișate clar.",
+      "subtitle": "Moto, autoturisme, camioane sau autobuze: alegi categoria și pornești imediat.",
+      "ctaPrimary": "Explorează categoriile",
+      "ctaSecondary": "Cum funcționează"
+    },
+    {
+      "badge": "De acasă sau din diaspora",
+      "title": "Înveți de oriunde, susții testul când ești gata.",
+      "subtitle": "Evaluare adaptivă pe punctele slabe și progres urmărit capitol cu capitol.",
+      "ctaPrimary": "Începe înscrierea",
+      "ctaSecondary": "Contactează echipa"
+    }
+  ],
+  "homeVideo": {
+    "title": "Conduci cu încredere, începând de la teorie.",
+    "subtitle": "Cursuri video și foto din situații reale, explicații clare și antrenament adaptat categoriei tale — fără abonament lunar.",
+    "cta": "Vezi categoriile și prețurile",
+    "secondaryCta": "Cum funcționează",
+    "videoLabel": "Prezentare pregătire auto PermiStart"
   },
   "legal": {
     "documentName": "atestat de reușită PermiStart",

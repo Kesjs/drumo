@@ -10,7 +10,7 @@ type ButtonTone = "primary" | "secondary" | "dark" | "ghost" | "danger";
 type ButtonSize = "default" | "lg" | "sm";
 
 const TONE_MAP: Record<ButtonTone, string> = {
-  primary: "border-asphalt bg-signal text-asphalt hover:bg-[#e0a900] active:translate-y-px",
+  primary: "border-signal bg-signal text-white hover:border-signal-deep hover:bg-signal-deep active:translate-y-px",
   secondary: "border-asphalt bg-transparent text-asphalt hover:bg-surface active:translate-y-px",
   dark: "border-asphalt bg-asphalt text-chalk hover:bg-[#263140] active:translate-y-px",
   ghost: "border-transparent bg-transparent text-asphalt hover:bg-chalk",
@@ -261,7 +261,7 @@ export function FieldCheckbox({
       checked={checked}
       onCheckedChange={(v) => onCheckedChange(v === true)}
       className={cn(
-        "mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded border-2 border-asphalt bg-surface text-asphalt transition-colors data-[state=checked]:bg-signal",
+        "mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded border-2 border-asphalt bg-surface text-white transition-colors data-[state=checked]:border-signal data-[state=checked]:bg-signal",
         className,
       )}
     >
@@ -302,7 +302,7 @@ type BadgeTone = "neutral" | "signal" | "ok" | "sign" | "danger";
 
 const BADGE_MAP: Record<BadgeTone, string> = {
   neutral: "border-line bg-chalk text-asphalt",
-  signal: "border-asphalt bg-signal text-asphalt",
+  signal: "border-signal bg-signal text-white",
   ok: "border-ok/30 bg-ok/10 text-ok",
   sign: "border-sign/30 bg-sign/10 text-sign",
   danger: "border-danger/30 bg-danger/10 text-danger",

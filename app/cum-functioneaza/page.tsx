@@ -366,7 +366,7 @@ export default async function HowItWorksPage() {
               <div className="space-y-3 divide-y divide-white/15 text-sm">
                 <div className="flex items-center justify-between gap-4">
                   <span className="text-white/75">{c.aside[0][0]}</span>
-                  <span className="font-mono font-semibold text-signal">{c.aside[0][1]}</span>
+                  <span className="font-mono font-semibold text-signal-light">{c.aside[0][1]}</span>
                 </div>
                 <div className="flex items-center justify-between gap-4 pt-3">
                   <span className="text-white/75">{c.aside[1][0]}</span>
@@ -451,7 +451,7 @@ export default async function HowItWorksPage() {
                     <h3 className="font-cond text-2xl font-bold">{block.title}</h3>
                     <span
                       className={`inline-flex items-center gap-1.5 rounded-md px-3 py-1 font-mono text-xs font-semibold ${
-                        idx === 1 ? "bg-signal text-asphalt" : "bg-white text-asphalt border border-line"
+                        idx === 1 ? "bg-signal text-white" : "bg-white text-asphalt border border-line"
                       }`}
                     >
                       <LockOpenIcon className="h-3.5 w-3.5" aria-hidden="true" />
@@ -462,7 +462,7 @@ export default async function HowItWorksPage() {
                     {block.items.map((item) => (
                       <li key={item} className="flex items-start gap-3">
                         <CheckCircleIcon
-                          className={`mt-0.5 h-5 w-5 shrink-0 ${idx === 1 ? "text-signal" : "text-ok"}`}
+                          className={`mt-0.5 h-5 w-5 shrink-0 ${idx === 1 ? "text-signal-light" : "text-ok"}`}
                           aria-hidden="true"
                         />
                         <span className={idx === 1 ? "text-chalk/90" : "text-asphalt"}>{item}</span>

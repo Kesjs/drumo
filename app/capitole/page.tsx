@@ -38,7 +38,7 @@ export default async function ChaptersIndexPage() {
             </p>
             <Link
               href="/plata"
-              className="mt-3 inline-flex min-h-[40px] items-center rounded border-2 border-asphalt bg-signal px-4 py-1.5 text-xs font-semibold text-asphalt"
+              className="mt-3 inline-flex min-h-[40px] items-center rounded-lg bg-signal px-4 py-1.5 text-xs font-semibold text-white hover:bg-signal-deep"
             >
               Mergi la plată
             </Link>
@@ -84,7 +84,7 @@ export default async function ChaptersIndexPage() {
                       </Link>
                       <Link
                         href={`/capitole/${ch.slug}/lectie`}
-                        className="inline-flex min-h-[40px] items-center rounded border-2 border-asphalt bg-signal px-3.5 text-xs font-semibold text-asphalt hover:bg-[#e0a900]"
+                        className="inline-flex min-h-[40px] items-center rounded-lg bg-signal px-3.5 text-xs font-semibold text-white hover:bg-signal-deep"
                       >
                         Deschide lecția
                       </Link>

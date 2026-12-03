@@ -393,7 +393,7 @@ let writeLock: Promise<void> = Promise.resolve();
 function syncCatalogSeed(db: LocalDb): boolean {
   const catB = db.categories.find((c) => c.code === "B");
   const hasAllEu = SEED_CATEGORIES.every((sc) => db.categories.some((c) => c.code === sc.code));
-  if (hasAllEu && (!catB || catB.fee_eur >= 125_000)) return false;
+  if (hasAllEu && catB && catB.fee_eur !== 125_000 && catB.fee_eur >= 50_000) return false;
   db.categories = structuredClone(SEED_CATEGORIES);
   db.chapters = structuredClone(SEED_CHAPTERS);
   db.questions = structuredClone(SEED_QUESTIONS);
@@ -489,6 +489,32 @@ export async function listCategories(): Promise<SeedCategory[]> {
     const { data } = await svc.from("categories").select("*").eq("active", true).order("sort_order");
     const hasAll = Boolean(data && SEED_CATEGORIES.every((sc) => data.some((r) => r.code === sc.code)));
     const catB = data?.find((r) => r.code === "B");
+    if (data && data.length > 0 && hasAll && catB && catB.fee_eur === 125_000 && catB.fee_ron === 625_000) {
+      await Promise.all(
+        SEED_CATEGORIES.map((sc) =>
+          svc
+            .from("categories")
+            .update({
+              fee_ron: sc.fee_ron,
+              fee_eur: sc.fee_eur,
+              min_first_installment_ron: sc.min_first_installment_ron,
+              min_first_installment_eur: sc.min_first_installment_eur,
+            })
+            .eq("code", sc.code),
+        ),
+      );
+      return data.map((row) => {
+        const sc = SEED_CATEGORIES.find((c) => c.code === row.code);
+        return {
+          ...row,
+          fee_ron: sc?.fee_ron ?? row.fee_ron,
+          fee_eur: sc?.fee_eur ?? row.fee_eur,
+          min_first_installment_ron: sc?.min_first_installment_ron ?? row.min_first_installment_ron,
+          min_first_installment_eur: sc?.min_first_installment_eur ?? row.min_first_installment_eur,
+          vehicles_ro: sc?.vehicles_ro ?? [],
+        };
+      }) as SeedCategory[];
+    }
     if (data && data.length > 0 && hasAll && (!catB || catB.fee_eur >= 50_000)) {
       return data.map((row) => ({
         ...row,

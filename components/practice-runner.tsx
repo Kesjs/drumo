@@ -272,7 +272,7 @@ export function PracticeRunner({
               </Button>
               <Link
                 href="/tablou-de-bord"
-                className="inline-flex min-h-[44px] items-center rounded border-2 border-asphalt bg-signal px-5 text-sm font-semibold text-asphalt"
+                className="inline-flex min-h-[44px] items-center rounded-lg bg-signal px-5 text-sm font-semibold text-white hover:bg-signal-deep"
               >
                 Înapoi la tabloul de bord
               </Link>

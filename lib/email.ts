@@ -80,7 +80,7 @@ function wrapHtml(title: string, bodyHtml: string) {
 <head><meta charset="utf-8"><title>${title}</title></head>
 <body style="margin:0;padding:24px;background:#f5f6f3;font-family:'IBM Plex Sans',Arial,sans-serif;color:#18202b;">
   <div style="max-width:600px;margin:0 auto;background:#ffffff;border:2px solid #18202b;border-radius:8px;overflow:hidden;">
-    <div style="background:#18202b;color:#ffffff;padding:18px 24px;border-bottom:4px solid #f2b705;">
+    <div style="background:#0f172a;color:#ffffff;padding:18px 24px;border-bottom:4px solid #1d4ed8;">
       <strong style="font-size:18px;letter-spacing:0.02em;">PermiStart</strong>
     </div>
     <div style="padding:24px;line-height:1.6;font-size:15px;">
@@ -125,7 +125,7 @@ export async function sendPaymentReceiptEmail(input: {
        <tr><td style="padding:8px 0;border-bottom:1px solid #d9dcd6;color:#4a5461;">Cursuri și teste pe capitole</td><td style="padding:8px 0;border-bottom:1px solid #d9dcd6;text-align:right;">${input.coursesUnlocked ? "Deblocate" : "Blocate"}</td></tr>
        <tr><td style="padding:8px 0;color:#4a5461;">Taxă examen teoretic</td><td style="padding:8px 0;text-align:right;">${input.feeFullyPaid ? "Achitată integral" : "Rămâne diferență de plată"}</td></tr>
      </table>
-     <p><a href="${SITE_URL}/tablou-de-bord" style="display:inline-block;background:#f2b705;color:#18202b;border:2px solid #18202b;padding:10px 18px;border-radius:4px;text-decoration:none;font-weight:600;">Mergi la tabloul de bord</a></p>`,
+     <p><a href="${SITE_URL}/tablou-de-bord" style="display:inline-block;background:#1d4ed8;color:#ffffff;padding:10px 18px;border-radius:6px;text-decoration:none;font-weight:600;">Mergi la tabloul de bord</a></p>`,
   );
 
   await deliverEmail({ to: input.to, subject, html, text, kind: "receipt" });
@@ -149,7 +149,7 @@ export async function sendCertificateEmail(input: {
      <p>Bună, <strong>${input.holderName}</strong>,</p>
      <p>Găsești atașat în format PDF documentul <strong>${input.label}</strong> pentru categoria <strong>${input.categoryCode}</strong>.</p>
      <p>Cod unic de verificare: <strong style="font-family:monospace;">${input.publicCode}</strong></p>
-     <p><a href="${verifyUrl}" style="display:inline-block;background:#f2b705;color:#18202b;border:2px solid #18202b;padding:10px 18px;border-radius:4px;text-decoration:none;font-weight:600;">Verifică autenticitatea online</a></p>
+     <p><a href="${verifyUrl}" style="display:inline-block;background:#1d4ed8;color:#ffffff;padding:10px 18px;border-radius:6px;text-decoration:none;font-weight:600;">Verifică autenticitatea online</a></p>
      <p style="margin-top:16px;padding:12px;background:#f5f6f3;border:1px solid #d9dcd6;font-size:13px;">
        Atestatul de reușită PermiStart confirmă rezultatul obținut pe platformă. Nu este permis de conducere și nu înlocuiește examenul oficial organizat de autorități.
      </p>`,
@@ -280,7 +280,7 @@ export async function sendContactNotificationEmail(input: {
        <strong>${escapeHtml(copy.refLabel)}:</strong> <span style="font-family:monospace;">${escapeHtml(input.id)}</span><br />
        <strong>${escapeHtml(copy.topicLabel)}:</strong> ${escapeHtml(input.topic)}
      </p>
-     <p><a href="${SITE_URL}/categorii" style="display:inline-block;background:#f2b705;color:#18202b;border:2px solid #18202b;padding:10px 18px;border-radius:4px;text-decoration:none;font-weight:600;">${escapeHtml(copy.cta)}</a></p>`,
+     <p><a href="${SITE_URL}/categorii" style="display:inline-block;background:#1d4ed8;color:#ffffff;padding:10px 18px;border-radius:6px;text-decoration:none;font-weight:600;">${escapeHtml(copy.cta)}</a></p>`,
   );
   const userResult = await deliverEmail({
     to: input.email,

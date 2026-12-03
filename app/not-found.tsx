@@ -13,7 +13,7 @@ export default function NotFound() {
         </p>
         <Link
           href="/"
-          className="mt-8 inline-flex min-h-[44px] items-center rounded border-2 border-asphalt bg-signal px-6 py-2.5 text-sm font-semibold text-asphalt"
+          className="mt-8 inline-flex min-h-[44px] items-center rounded-lg bg-signal px-6 py-2.5 text-sm font-semibold text-white hover:bg-signal-deep"
         >
           Înapoi la Acasă
         </Link>

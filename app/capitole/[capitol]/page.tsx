@@ -63,7 +63,7 @@ export default async function ChapterSummaryPage({ params }: { params: Promise<{
         <div className="flex flex-wrap gap-3">
           <Link
             href={`/capitole/${chapter.slug}/lectie`}
-            className="inline-flex min-h-[44px] items-center rounded border-2 border-asphalt bg-signal px-5 py-2.5 text-sm font-semibold text-asphalt hover:bg-[#e0a900]"
+            className="inline-flex min-h-[44px] items-center rounded-lg bg-signal px-5 py-2.5 text-sm font-semibold text-white hover:bg-signal-deep"
           >
             Citește lecția detaliată →
           </Link>

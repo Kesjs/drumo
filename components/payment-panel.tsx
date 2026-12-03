@@ -218,7 +218,7 @@ export function PaymentPanel({
             {remaining === 0 ? (
               <Link
                 href={examUnlocked ? "/examen/briefing" : "/evaluare-globala"}
-                className="inline-flex min-h-[38px] items-center gap-1.5 rounded border border-asphalt bg-signal px-3.5 py-1.5 text-xs font-semibold text-asphalt hover:bg-[#e0a900]"
+                className="inline-flex min-h-[38px] items-center gap-1.5 rounded-lg bg-signal px-3.5 py-1.5 text-xs font-semibold text-white hover:bg-signal-deep"
               >
                 {examUnlocked ? "Intră în sala de examen" : "Verifică pregătirea pentru examen"}
                 <ArrowRightIcon className="h-3.5 w-3.5" />
@@ -318,7 +318,7 @@ export function PaymentPanel({
                         row.status === "paid"
                           ? "bg-ok text-chalk"
                           : row.status === "next"
-                            ? "bg-signal text-asphalt"
+                            ? "bg-signal text-white"
                             : "bg-chalk text-mute"
                       }`}
                     >

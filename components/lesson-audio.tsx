@@ -85,7 +85,7 @@ export function LessonAudioPlayer({
         type="button"
         onClick={playing ? stopPlayback : startPlayback}
         disabled={!audioPath && !supportedTts}
-        className="inline-flex min-h-[40px] items-center gap-2 rounded border-2 border-asphalt bg-signal px-3.5 py-1.5 text-sm font-semibold text-asphalt hover:bg-[#e0a900] disabled:opacity-50"
+        className="inline-flex min-h-[40px] items-center gap-2 rounded-lg bg-signal px-3.5 py-1.5 text-sm font-semibold text-white hover:bg-signal-deep disabled:opacity-50"
       >
         {playing ? <Pause className="h-4 w-4" /> : <Play className="h-4 w-4" />}
         <span>{playing ? "Oprește" : label}</span>

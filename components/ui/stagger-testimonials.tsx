@@ -10,7 +10,7 @@ const SQRT_5000 = Math.sqrt(5000);
 
 function StarRating({ rating, isCenter, label }: { rating: number; isCenter: boolean; label: string }) {
   const formatted = rating.toFixed(1).replace(".", ",");
-  const fillClass = isCenter ? "fill-signal text-signal" : "fill-amber-500 text-amber-500";
+  const fillClass = isCenter ? "fill-signal-light text-signal-light" : "fill-sign text-sign";
   const emptyClass = isCenter ? "text-white/25" : "text-mute/35";
 
   return (
@@ -38,7 +38,7 @@ function StarRating({ rating, isCenter, label }: { rating: number; isCenter: boo
       <span
         className={cn(
           "font-mono text-xs font-semibold tabular-nums",
-          isCenter ? "text-signal" : "text-asphalt",
+          isCenter ? "text-signal-light" : "text-asphalt",
         )}
       >
         {formatted}
@@ -126,7 +126,7 @@ const TestimonialCard: React.FC<TestimonialCardProps> = ({
           <span
             className={cn(
               "whitespace-nowrap rounded px-2.5 py-1 font-mono text-xs font-semibold",
-              isCenter ? "bg-white/10 text-signal" : "border border-line bg-white text-asphalt",
+              isCenter ? "bg-white/10 text-signal-light" : "border border-line bg-white text-asphalt",
             )}
           >
             {testimonial.category} · {compactScore}
@@ -244,7 +244,7 @@ export function StaggerTestimonials({ items }: { items: Testimonial[] }) {
           onClick={() => stepBy(-1)}
           className={cn(
             "flex h-12 w-12 items-center justify-center rounded-lg border-2 border-line bg-white text-asphalt transition-colors",
-            "hover:border-asphalt hover:bg-signal hover:text-asphalt",
+            "hover:border-signal hover:bg-signal hover:text-white",
             "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sign focus-visible:ring-offset-2",
           )}
           aria-label={t.testimonialsSection.prev}
@@ -259,7 +259,7 @@ export function StaggerTestimonials({ items }: { items: Testimonial[] }) {
           onClick={() => stepBy(1)}
           className={cn(
             "flex h-12 w-12 items-center justify-center rounded-lg border-2 border-line bg-white text-asphalt transition-colors",
-            "hover:border-asphalt hover:bg-signal hover:text-asphalt",
+            "hover:border-signal hover:bg-signal hover:text-white",
             "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sign focus-visible:ring-offset-2",
           )}
           aria-label={t.testimonialsSection.next}

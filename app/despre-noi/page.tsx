@@ -4,6 +4,7 @@ import {
   BanknotesIcon,
   BookOpenIcon,
   CheckBadgeIcon,
+  ChevronDownIcon,
   LockClosedIcon,
   ScaleIcon,
 } from "@heroicons/react/24/outline";
@@ -11,6 +12,7 @@ import { PublicHeader, PublicFooter } from "@/components/site-chrome";
 import { PageHero } from "@/components/page-hero";
 import { getCurrentUser } from "@/lib/data/store";
 import { getServerMessages } from "@/lib/i18n-server";
+import type { Locale } from "@/lib/i18n";
 import { LEGAL_ENTITY } from "@/lib/config";
 import { btnPrimary, btnGhostDark, btnGhostLight } from "@/lib/ui";
 
@@ -18,6 +20,13 @@ export const metadata = { title: "Despre noi" };
 export const dynamic = "force-dynamic";
 
 const PRINCIPLE_ICONS = [BanknotesIcon, BookOpenIcon, ScaleIcon, LockClosedIcon] as const;
+
+const OPERATOR_LABELS: Record<Locale, { entity: string; taxId: string; reg: string; hq: string; direct: string }> = {
+  ro: { entity: "Entitate operatoare", taxId: "Cod unic (CUI)", reg: "Reg. Comerțului", hq: "Sediu", direct: "Contact direct" },
+  fr: { entity: "Opérateur", taxId: "Identifiant fiscal", reg: "Registre du commerce", hq: "Adresse", direct: "Contact direct" },
+  en: { entity: "Operating entity", taxId: "Tax ID", reg: "Trade Register", hq: "Registered office", direct: "Direct contact" },
+  es: { entity: "Entidad operadora", taxId: "NIF / CIF", reg: "Registro Mercantil", hq: "Sede", direct: "Contacto directo" },
+};
 
 function DirectorSignature() {
   return (
@@ -29,14 +38,16 @@ function DirectorSignature() {
         strokeLinecap="round"
         strokeLinejoin="round"
       />
-      <path d="M14 39C48 34 102 31 164 33" stroke="#F2B705" strokeWidth="2" strokeLinecap="round" />
+      <path d="M14 39C48 34 102 31 164 33" stroke="#1D4ED8" strokeWidth="2" strokeLinecap="round" />
     </svg>
   );
 }
 
 export default async function AboutPage() {
-  const [user, { t }] = await Promise.all([getCurrentUser(), getServerMessages()]);
+  const [user, { locale, t }] = await Promise.all([getCurrentUser(), getServerMessages()]);
   const a = t.aboutPage;
+  const fq = t.faqSection;
+  const op = OPERATOR_LABELS[locale];
 
   const otherMembers = [
     {
@@ -208,7 +219,7 @@ export default async function AboutPage() {
         <section className="bg-asphalt py-14 text-white sm:py-16">
           <div className="mx-auto max-w-6xl px-5">
             <div className="flex flex-wrap items-center gap-3">
-              <CheckBadgeIcon className="h-7 w-7 text-signal" aria-hidden="true" />
+              <CheckBadgeIcon className="h-7 w-7 text-signal-light" aria-hidden="true" />
               <h2 className="font-cond text-3xl font-bold tracking-[-0.015em] text-white sm:text-4xl">
                 {a.statsTitle}
               </h2>
@@ -216,7 +227,7 @@ export default async function AboutPage() {
             <dl className="mt-8 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
               {keyFigures.map((item) => (
                 <div key={item.label} className="border-t border-white/20 pt-5">
-                  <dt className="font-cond text-4xl font-bold tabular-nums text-signal sm:text-5xl">{item.value}</dt>
+                  <dt className="font-cond text-4xl font-bold tabular-nums text-signal-light sm:text-5xl">{item.value}</dt>
                   <dd className="mt-2 max-w-[26ch] text-sm text-white/85">{item.label}</dd>
                 </div>
               ))}
@@ -249,6 +260,43 @@ export default async function AboutPage() {
           </div>
         </section>
 
+        {/* Integrated FAQ section */}
+        <section id="faq" className="border-t border-line bg-chalk py-16 sm:py-20">
+          <div className="mx-auto grid max-w-6xl gap-10 px-5 lg:grid-cols-[0.72fr_1.28fr] lg:gap-16">
+            <div>
+              <h2 className="font-cond text-3xl font-bold tracking-[-0.015em] text-asphalt sm:text-4xl">
+                {fq.title}
+              </h2>
+              <p className="mt-3 text-base text-mute">
+                {fq.subtitleBefore}{" "}
+                <Link href="/intrebari-frecvente" className="font-semibold text-sign underline underline-offset-4 hover:text-asphalt">
+                  {fq.allQuestions}
+                </Link>{" "}
+                {fq.or}{" "}
+                <Link href="/contact" className="font-semibold text-sign underline underline-offset-4 hover:text-asphalt">
+                  {fq.writeUs}
+                </Link>
+                .
+              </p>
+            </div>
+
+            <div className="space-y-3">
+              {fq.items.map((item) => (
+                <details key={item.q} className="group rounded-xl border border-line bg-white shadow-card">
+                  <summary className="flex min-h-[56px] cursor-pointer list-none items-center justify-between gap-4 px-5 py-4 font-semibold text-asphalt [&::-webkit-details-marker]:hidden">
+                    <span>{item.q}</span>
+                    <ChevronDownIcon
+                      className="h-5 w-5 shrink-0 text-mute transition-transform duration-300 group-open:rotate-180"
+                      aria-hidden="true"
+                    />
+                  </summary>
+                  <p className="border-t border-line px-5 py-4 text-sm leading-relaxed text-mute sm:text-base">{item.a}</p>
+                </details>
+              ))}
+            </div>
+          </div>
+        </section>
+
         {/* Operator dossier */}
         <section className="border-t border-line bg-white py-16 sm:py-20">
           <div className="mx-auto grid max-w-6xl gap-10 px-5 lg:grid-cols-[0.55fr_0.45fr] lg:items-center">
@@ -270,25 +318,25 @@ export default async function AboutPage() {
 
             <dl className="divide-y divide-line rounded-xl border border-line bg-chalk px-6 py-2 text-sm">
               <div className="py-4">
-                <dt className="text-xs text-mute">Entitate operatoare</dt>
+                <dt className="text-xs text-mute">{op.entity}</dt>
                 <dd className="mt-1 font-semibold text-asphalt">{LEGAL_ENTITY.companyPlaceholder}</dd>
               </div>
               <div className="grid grid-cols-2 gap-4 py-4">
                 <div>
-                  <dt className="text-xs text-mute">Cod unic (CUI)</dt>
+                  <dt className="text-xs text-mute">{op.taxId}</dt>
                   <dd className="mt-1 font-mono text-asphalt">{LEGAL_ENTITY.cuiPlaceholder}</dd>
                 </div>
                 <div>
-                  <dt className="text-xs text-mute">Reg. Comerțului</dt>
+                  <dt className="text-xs text-mute">{op.reg}</dt>
                   <dd className="mt-1 font-mono text-asphalt">{LEGAL_ENTITY.regComPlaceholder}</dd>
                 </div>
               </div>
               <div className="py-4">
-                <dt className="text-xs text-mute">Sediu</dt>
+                <dt className="text-xs text-mute">{op.hq}</dt>
                 <dd className="mt-1 text-asphalt">{LEGAL_ENTITY.addressPlaceholder}</dd>
               </div>
               <div className="py-4">
-                <dt className="text-xs text-mute">Contact direct</dt>
+                <dt className="text-xs text-mute">{op.direct}</dt>
                 <dd className="mt-1 font-mono text-xs text-asphalt">
                   {LEGAL_ENTITY.contactEmail} · {LEGAL_ENTITY.phonePlaceholder}
                 </dd>

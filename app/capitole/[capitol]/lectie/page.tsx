@@ -105,7 +105,7 @@ export default async function ChapterLessonPage({ params }: { params: Promise<{ 
           <LessonCompleteButton slug={chapter.slug} alreadyDone={Boolean(prog?.lesson_completed_at)} />
           <Link
             href={`/capitole/${chapter.slug}/test`}
-            className="inline-flex min-h-[44px] items-center rounded border-2 border-asphalt bg-signal px-5 py-2.5 text-sm font-semibold text-asphalt hover:bg-[#e0a900]"
+            className="inline-flex min-h-[44px] items-center rounded-lg bg-signal px-5 py-2.5 text-sm font-semibold text-white hover:bg-signal-deep"
           >
             Continuă la testul capitolului →
           </Link>

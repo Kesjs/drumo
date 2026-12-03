@@ -54,7 +54,7 @@ export default async function ExamResultPage({ params }: { params: Promise<{ ses
               </p>
               <Link
                 href="/atestat"
-                className="mt-3 inline-flex min-h-[40px] items-center rounded border-2 border-asphalt bg-signal px-4 text-xs font-semibold text-asphalt"
+                className="mt-3 inline-flex min-h-[40px] items-center rounded-lg bg-signal px-4 text-xs font-semibold text-white hover:bg-signal-deep"
               >
                 Vezi atestatul și codul QR
               </Link>

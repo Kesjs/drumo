@@ -63,7 +63,7 @@ export function AppShell({
         <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6">
           <div className="flex items-center gap-3">
             <Link href="/" className="font-cond text-xl font-bold tracking-tight text-asphalt">
-              <span className="rounded-sm bg-signal px-2 py-0.5 text-asphalt">PermiStart</span>
+              <span className="rounded bg-signal px-2 py-0.5 text-white">PermiStart</span>
             </Link>
             <span className="rounded border border-line bg-chalk px-2 py-0.5 font-mono text-xs font-medium text-asphalt">
               Cat. {categoryCode}
@@ -116,9 +116,9 @@ export function AppShell({
                     <span>{item.label}</span>
                   </span>
                   {item.locked ? (
-                    <Lock className={cn("h-3.5 w-3.5 shrink-0", active ? "text-signal" : "text-mute")} aria-label="Blocat" />
+                    <Lock className={cn("h-3.5 w-3.5 shrink-0", active ? "text-signal-light" : "text-mute")} aria-label="Blocat" />
                   ) : item.href === "/capitole" && coursesUnlocked ? (
-                    <CheckCircle2 className={cn("h-3.5 w-3.5 shrink-0", active ? "text-signal" : "text-ok")} />
+                    <CheckCircle2 className={cn("h-3.5 w-3.5 shrink-0", active ? "text-signal-light" : "text-ok")} />
                   ) : null}
                 </Link>
               );

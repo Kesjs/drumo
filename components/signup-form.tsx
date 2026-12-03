@@ -8,6 +8,7 @@ import { useToast } from "@/components/ui/toast";
 import { useI18n } from "@/components/i18n-provider";
 import { EU_COUNTRIES } from "@/lib/config";
 import type { SeedCategory } from "@/lib/data/seed-content";
+import { localizeCategory } from "@/lib/data/category-i18n";
 import { feeFor, formatMoney, suggestedSchedule, type Currency } from "@/lib/domain/money";
 
 type FieldKey = "fullName" | "email" | "phone" | "address" | "profession" | "message" | "consent";
@@ -45,6 +46,7 @@ export function SignupForm({
   }, [locale, s.topics]);
 
   const selectedCat = categories.find((c) => c.code === categoryCode) ?? categories[0];
+  const selectedLocalized = localizeCategory(selectedCat, locale);
   const fees = feeFor(selectedCat, currency);
   const schedule = suggestedSchedule(selectedCat, currency);
   const countryLabel = EU_COUNTRIES.find((c) => c.code === country)?.name ?? country;
@@ -124,7 +126,7 @@ export function SignupForm({
   if (submittedId) {
     const bodyText = s.successBody
       .replace("{{name}}", fullName)
-      .replace("{{category}}", selectedCat.name_ro)
+      .replace("{{category}}", `${selectedCat.code} — ${selectedLocalized.title}`)
       .replace("{{country}}", countryLabel)
       .replace("{{email}}", email)
       .replace("{{phone}}", phone);
@@ -132,7 +134,7 @@ export function SignupForm({
     return (
       <div className="mx-auto max-w-2xl rounded-xl border-2 border-asphalt bg-surface p-8 text-asphalt shadow-card">
         <div className="flex items-center gap-3">
-          <span className="grid h-11 w-11 place-items-center rounded-full bg-signal text-asphalt">
+          <span className="grid h-11 w-11 place-items-center rounded-full bg-signal text-white">
             <CheckCircleIcon className="h-6 w-6" aria-hidden="true" />
           </span>
           <div>
@@ -280,11 +282,14 @@ export function SignupForm({
               onChange={(e) => setCategoryCode(e.target.value)}
               className="mt-1.5"
             >
-              {categories.map((cat) => (
-                <option key={cat.code} value={cat.code}>
-                  {cat.name_ro} ({formatMoney(currency === "RON" ? cat.fee_ron : cat.fee_eur, currency)})
-                </option>
-              ))}
+              {categories.map((cat) => {
+                const loc = localizeCategory(cat, locale);
+                return (
+                  <option key={cat.code} value={cat.code}>
+                    {cat.code} — {loc.title} ({formatMoney(currency === "RON" ? cat.fee_ron : cat.fee_eur, currency, t.locale)})
+                  </option>
+                );
+              })}
             </FieldSelect>
           </div>
 
@@ -351,7 +356,7 @@ export function SignupForm({
       <aside className="space-y-5 lg:sticky lg:top-24 lg:self-start">
         <div className="rounded-xl border border-line bg-asphalt p-6 text-white">
           <div className="flex items-center justify-between gap-2">
-            <span className="font-mono text-xs font-semibold text-signal">{s.summaryTitle}</span>
+            <span className="font-mono text-xs font-semibold text-signal-light">{s.summaryTitle}</span>
             <div className="inline-flex rounded border border-white/20 p-0.5 text-xs">
               {(["EUR", "RON"] as const).map((curr) => (
                 <button
@@ -359,7 +364,7 @@ export function SignupForm({
                   type="button"
                   onClick={() => setCurrency(curr)}
                   className={`rounded px-2.5 py-1 font-mono font-semibold transition-colors ${
-                    currency === curr ? "bg-signal text-asphalt" : "text-white/80 hover:text-white"
+                    currency === curr ? "bg-signal text-white" : "text-white/80 hover:text-white"
                   }`}
                 >
                   {curr}
@@ -368,20 +373,22 @@ export function SignupForm({
             </div>
           </div>
 
-          <h2 className="mt-4 font-cond text-2xl font-bold text-white">{selectedCat.name_ro}</h2>
-          <p className="mt-1 text-sm text-white/75">{selectedCat.short_ro}</p>
+          <h2 className="mt-4 font-cond text-2xl font-bold text-white">
+            {selectedCat.code} — {selectedLocalized.title}
+          </h2>
+          <p className="mt-1 text-sm text-white/75">{selectedLocalized.short}</p>
 
           <dl className="mt-5 space-y-3 border-t border-white/15 pt-4 text-sm">
             <div className="flex items-baseline justify-between gap-2">
               <dt className="text-white/75">{s.totalFee}</dt>
-              <dd className="font-cond text-3xl font-bold tabular-nums text-signal">
-                {formatMoney(fees.total, currency)}
+              <dd className="font-cond text-3xl font-bold tabular-nums text-signal-light">
+                {formatMoney(fees.total, currency, t.locale)}
               </dd>
             </div>
             <div className="flex items-baseline justify-between gap-2 text-xs">
               <dt className="text-white/70">{s.installments.replace("{{n}}", String(schedule.length))}</dt>
               <dd className="font-mono font-semibold text-white">
-                {formatMoney(fees.minFirst, currency)} {s.firstInstallment}
+                {formatMoney(fees.minFirst, currency, t.locale)} {s.firstInstallment}
               </dd>
             </div>
             <div className="flex items-baseline justify-between gap-2 text-xs">

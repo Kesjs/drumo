@@ -1,5 +1,6 @@
 {
   "brand": "PermiStart",
+  "brandTagline": "code & examen en ligne",
   "locale": "fr-FR",
   "nav": {
     "categories": "Catégories",
@@ -13,9 +14,9 @@
     "exam": "Examen en ligne",
     "examDesc": "Règles, chronomètre et caméra active",
     "verify": "Vérifier une attestation",
-    "verifyDesc": "Confirmation par code QR et numéro unique",
+    "verifyDesc": "Contrôle par code QR et numéro unique",
     "about": "À propos",
-    "aboutDesc": "L'équipe et les principes de la plateforme",
+    "aboutDesc": "Notre équipe, notre méthode et FAQ",
     "faq": "Questions fréquentes",
     "faqDesc": "Réponses sur les tarifs et l'attestation",
     "contact": "Contact",
@@ -33,216 +34,265 @@
     "tagline": "Préparation au code de la route et examen théorique en ligne.",
     "platformCol": "Plateforme",
     "infoCol": "Informations",
-    "legalCol": "Documents légaux",
+    "legalCol": "Mentions légales",
+    "linksCol": "Liens rapides",
     "terms": "Conditions générales",
     "privacy": "Confidentialité (RGPD)",
     "cookies": "Cookies",
     "refunds": "Politique de remboursement",
-    "disclaimer": "L'attestation de réussite PermiStart confirme le résultat obtenu sur la plateforme. Ce n'est pas un permis de conduire et elle ne remplace pas l'examen officiel organisé par les autorités compétentes."
+    "ctaBannerTitle": "Une question ? Notre équipe vous répond 24h/24 et 7j/7.",
+    "ctaBannerBtn": "Contactez-nous",
+    "newsletterTitle": "Newsletter",
+    "newsletterDesc": "Recevez nos actualités sur les formations au code et l'ouverture des sessions.",
+    "newsletterPlaceholder": "Votre adresse e-mail",
+    "newsletterBtn": "S'abonner",
+    "newsletterSuccess": "Inscription confirmée !",
+    "newsletterError": "Veuillez saisir une adresse e-mail valide.",
+    "copyright": "© PermiStart 2026",
+    "disclaimer": "L'attestation de réussite PermiStart confirme votre résultat sur la plateforme. Ce document ne constitue pas un permis de conduire officiel et ne remplace pas l'examen organisé par les autorités."
+  },
+  "floating": {
+    "backToTop": "Haut de page",
+    "whatsapp": "Écrire sur WhatsApp"
+  },
+  "paymentBadges": {
+    "ariaLabel": "Moyens de paiement acceptés",
+    "processedBy": "Paiement sécurisé via",
+    "autoReceipt": "Reçu automatique par e-mail"
+  },
+  "heroSlides": [
+    {
+      "badge": "Formation au code en ligne",
+      "title": "Réussissez votre code de la route depuis chez vous.",
+      "subtitle": "Cours illustrés, lecture audio et examen surveillé, à votre rythme.",
+      "ctaPrimary": "Voir les catégories et tarifs",
+      "ctaSecondary": "S'inscrire"
+    },
+    {
+      "badge": "Catégories A · B · C · D",
+      "title": "Toutes les catégories, des tarifs clairs dès le départ.",
+      "subtitle": "Motos, voitures, poids lourds ou autocars : choisissez votre permis et démarrez.",
+      "ctaPrimary": "Explorer les catégories",
+      "ctaSecondary": "Comment ça marche"
+    },
+    {
+      "badge": "En toute liberté",
+      "title": "Étudiez partout, passez le test quand vous êtes prêt.",
+      "subtitle": "Un entraînement ciblé sur vos erreurs, chapitre par chapitre.",
+      "ctaPrimary": "Commencer l'inscription",
+      "ctaSecondary": "Contacter l'équipe"
+    }
+  ],
+  "homeVideo": {
+    "title": "Maîtrisez la route dès la première leçon.",
+    "subtitle": "Des situations réelles de circulation, des explications audio claires et des entraînements adaptés à votre catégorie, sans abonnement.",
+    "cta": "Voir les catégories et tarifs",
+    "secondaryCta": "Comment ça marche",
+    "videoLabel": "Aperçu d'une séance de conduite PermiStart"
   },
   "legal": {
     "documentName": "attestation de réussite PermiStart",
-    "disclaimer": "L'attestation de réussite PermiStart confirme le résultat obtenu sur la plateforme. Ce n'est pas un permis de conduire et elle ne remplace pas l'examen officiel organisé par les autorités compétentes."
+    "disclaimer": "L'attestation de réussite PermiStart confirme votre résultat sur la plateforme. Ce n'est pas un permis de conduire et elle ne remplace pas l'examen officiel organisé par les autorités."
   },
   "payment": {
-    "noSubscription": "Sans abonnement ni forfait caché. Vous réglez un tarif unique pour la catégorie choisie.",
-    "refundSummary": "Remboursement intégral sous 14 jours calendaires si aucun cours ou test n'a commencé ; remboursement proportionnel selon la politique affichée avant paiement."
+    "noSubscription": "Sans abonnement ni frais cachés. Vous réglez un tarif unique pour la catégorie choisie.",
+    "refundSummary": "Remboursement intégral sous 14 jours calendaires si la formation n'a pas débuté ; remboursement proportionnel selon les conditions affichées avant paiement."
   },
   "hero": {
-    "title": "Apprenez le code de la route et passez l'examen théorique depuis chez vous.",
-    "subtitle": "Cours structurés par chapitres avec photos réelles, leçons audio, évaluation adaptative et examen surveillé. Un tarif unique par catégorie, sans abonnement — avec attestation vérifiable par code QR."
+    "title": "Réussissez votre code de la route depuis chez vous.",
+    "subtitle": "Cours illustrés, lecture audio et examen surveillé, à votre rythme."
   },
   "serviceForWho": {
-    "title": "Une vraie préparation depuis chez vous, pas de simples QCM au hasard.",
-    "subtitle": "PermiStart combine des cours structurés par chapitres, une révision adaptative ciblant vos lacunes et un examen théorique surveillé pour savoir exactement quand vous êtes prêt.",
+    "title": "Une préparation complète, bien au-delà de simples QCM.",
+    "subtitle": "PermiStart réunit des leçons claires par chapitres, une révision ciblée de vos erreurs et un examen surveillé en conditions réelles.",
     "cards": [
       {
         "tag": "Premier permis · En ligne",
-        "title": "Comprenez les règles au lieu de mémoriser par cœur",
-        "body": "Au lieu de répondre au hasard, vous suivez des leçons basées sur le code de la route avec des photos d'intersections réelles, de l'audio et des explications juridiques pour chaque question."
+        "title": "Comprendre les règles plutôt que deviner",
+        "body": "Chaque leçon s'appuie sur de vraies situations routières, un accompagnement audio complet et des explications claires à chaque question."
       },
       {
-        "tag": "Diaspora · Union européenne",
-        "title": "Une préparation 100% flexible, où que vous soyez",
-        "body": "Étudiez à votre rythme sur téléphone ou ordinateur, avec un tarif transparent en EUR ou RON (intégral ou en plusieurs tranches) et sans abonnement mensuel."
+        "tag": "Souplesse totale · En Europe",
+        "title": "À votre rythme, sur mobile ou ordinateur",
+        "body": "Révisez quand vous êtes disponible, avec un tarif transparent en EUR ou RON (en une fois ou en tranches) et sans abonnement mensuel."
       },
       {
-        "tag": "Professionnels C1–DE · Écoles",
-        "title": "Toutes les catégories européennes et attestation QR",
-        "body": "Du cyclomoteur (AM) aux poids lourds et autocars (C1–CE, D1–DE), passez l'examen surveillé par caméra et recevez une attestation nominative vérifiable par code QR."
+        "tag": "Toutes catégories · A à D",
+        "title": "Du deux-roues aux poids lourds et autocars",
+        "body": "Préparez la catégorie adaptée à votre projet, passez l'épreuve surveillée et recevez une attestation nominative vérifiable par code QR."
       }
     ]
   },
   "homeCategories": {
-    "title": "Toutes les catégories européennes au même endroit.",
-    "subtitle": "Nous couvrons l'ensemble des 15 catégories européennes, du cyclomoteur (AM) aux camions et bus avec remorque. Choisissez votre catégorie pour voir les tarifs et options de paiement.",
+    "title": "Toutes les catégories, un seul espace.",
+    "subtitle": "Moto, voiture, poids lourd ou autocar : découvrez nos formations par catégorie et comparez les tarifs.",
     "cta": "Voir les catégories et tarifs",
     "groups": [
       { "codes": "AM", "t": "Cyclomoteurs et quadricycles légers · 20 questions" },
       { "codes": "A1 · A2 · A", "t": "Motos selon cylindrée et puissance · 20 questions" },
       { "codes": "B1 · B · BE", "t": "Voitures ≤ 3 500 kg et remorques · 26 questions" },
-      { "codes": "C1 · C1E · C · CE", "t": "Camions moyens, poids lourds et semi-remorques · 26 questions" },
+      { "codes": "C1 · C1E · C · CE", "t": "Camions, porteurs et semi-remorques · 26 questions" },
       { "codes": "D1 · D1E · D · DE", "t": "Minibus, autobus et autocars · 26 questions" }
     ]
   },
   "journey": {
     "title": "Quatre étapes, de l'inscription à l'attestation",
     "guideLink": "Voir le guide détaillé étape par étape",
-    "autoPlay": "Lecture automatique",
+    "autoPlay": "Lecture auto",
     "chooseStep": "Choisir l'étape",
     "steps": [
       {
         "short": "Inscription & accès",
-        "t": "Choisissez la catégorie, envoyez votre demande et débloquez les cours",
-        "d": "Sélectionnez votre catégorie, confirmez votre identité en toute sécurité et réglez en une fois ou par tranches. La première tranche ouvre immédiatement toutes les leçons.",
+        "t": "Choisissez votre catégorie et ouvrez vos cours",
+        "d": "Sélectionnez votre permis, envoyez votre demande et réglez en une fois ou en plusieurs tranches. Les cours s'ouvrent dès le premier versement.",
         "points": [
-          "Tarif exact en EUR ou RON affiché avant tout engagement",
-          "Documents KYC chiffrés et supprimés automatiquement après 30 jours",
-          "Accès immédiat aux chapitres dès la première tranche"
+          "Tarif affiché clairement en EUR ou RON avant tout engagement",
+          "Pièces d'identité chiffrées et supprimées sous 30 jours",
+          "Accès immédiat à tous les chapitres dès la première tranche"
         ],
         "ctaLabel": "Commencer l'inscription"
       },
       {
         "short": "Cours & audio",
-        "t": "Apprenez par chapitres avec photos réelles et audio intégral",
-        "d": "Chaque chapitre inclut un résumé clair, une leçon illustrée de situations routières réelles, une lecture audio et un test commenté article par article.",
+        "t": "Apprenez avec de vraies photos et la lecture audio",
+        "d": "Chaque chapitre réunit un résumé visuel, des situations routières réelles, une narration audio complète et des tests commentés.",
         "points": [
-          "Lecture audio complète sur mobile ou ordinateur",
-          "Photographies réelles prises sur routes nationales et en ville",
-          "Explications juridiques pour chaque bonne ou mauvaise réponse"
+          "Écoute audio fluide sur téléphone comme sur ordinateur",
+          "Photos réelles d'intersections, panneaux et marquages",
+          "Explications précises pour chaque bonne ou mauvaise réponse"
         ],
         "ctaLabel": "Explorer les chapitres"
       },
       {
-        "short": "Évaluation adaptative",
-        "t": "Révisez exactement vos points faibles et mesurez votre niveau",
-        "d": "Le moteur adaptatif revient sur les thèmes mal maîtrisés jusqu'à validation, puis l'évaluation globale vous indique clairement si vous êtes prêt pour l'examen.",
+        "short": "Révision ciblée",
+        "t": "Travaillez vos points faibles avant le test final",
+        "d": "Notre méthode revient automatiquement sur les thèmes que vous maîtrisez le moins, puis mesure votre niveau global.",
         "points": [
-          "Aucun QCM aléatoire sans réelle progression",
-          "Score de préparation affiché en toute transparence dans votre espace",
-          "Entraînement illimité avant d'entrer en salle d'examen"
+          "Fini les séries aléatoires sans progression réelle",
+          "Taux de préparation visible en direct sur votre espace",
+          "Entraînement illimité avant d'ouvrir la salle d'examen"
         ],
         "ctaLabel": "Voir comment ça marche"
       },
       {
-        "short": "Examen & attestation QR",
-        "t": "Passez l'examen surveillé et recevez votre attestation par e-mail",
-        "d": "Une fois le solde réglé et l'évaluation validée, lancez l'examen quand vous le souhaitez : chronomètre par question, caméra active et résultat immédiat.",
+        "short": "Examen & attestation",
+        "t": "Passez l'épreuve surveillée et recevez votre attestation",
+        "d": "Une fois prêt et le solde réglé, lancez l'examen quand vous le souhaitez : chronomètre par question, caméra active et résultat immédiat.",
         "points": [
-          "20 ou 26 questions aléatoires avec 60 secondes par question",
-          "Résultat affiché sur place avec analyse complète des réponses",
-          "Attestation PDF avec code QR vérifiable sous 3 jours maximum"
+          "20 ou 26 questions tirées au sort (60 secondes par question)",
+          "Résultat immédiat avec correction complète",
+          "Attestation PDF avec code QR reçue par e-mail sous 3 jours"
         ],
         "ctaLabel": "Voir les règles de l'examen"
       }
     ]
   },
   "statsBand": {
-    "title": "Des garanties mesurables, de la réglementation à la protection des données",
+    "title": "Une formation claire, encadrée et fiable",
     "items": [
-      "Aligné sur le Code de la route (OUG 195/2002 et HG 1391/2006)",
-      "Catégories européennes couvertes intégralement (AM – DE)",
-      "Délai maximal d'envoi de l'attestation avec code QR",
-      "Rétention maximale KYC chiffrée, puis suppression auto RGPD"
+      "Programme structuré selon la réglementation routière",
+      "Catégories européennes couvertes de AM à DE",
+      "Délai maximal d'envoi de l'attestation avec QR",
+      "Conservation maximale des pièces d'identité (RGPD)"
     ],
     "hoursSuffix": "h",
     "daysSuffix": " jours"
   },
   "examSection": {
     "title": "Un examen en conditions réelles",
-    "subtitle": "La salle d'examen se débloque dès que la taxe est soldée, l'identité KYC approuvée et l'évaluation globale réussie. Vous choisissez le moment de l'épreuve.",
-    "cta": "Voir toutes les règles de la salle d'examen",
+    "subtitle": "La salle d'examen s'ouvre dès que votre solde est réglé, votre identité validée et le test de préparation réussi.",
+    "cta": "Voir les règles de l'examen",
     "rules": [
       {
-        "title": "Chronomètre strict & lecture audio automatique",
-        "desc": "Chaque question est lue automatiquement (avec option Réécouter ou Muet) et passe automatiquement à la fin du temps imparti, sans retour arrière."
+        "title": "Chronomètre strict et lecture audio",
+        "desc": "Chaque question est lue à voix haute (avec option Réécouter ou Muet) et avance automatiquement à la fin du temps imparti."
       },
       {
-        "title": "Caméra active & journal d'intégrité",
-        "desc": "La caméra reste allumée pendant toute la durée de l'épreuve, et toute sortie de page ou perte de focus est horodatée dans le rapport."
+        "title": "Caméra active et suivi d'intégrité",
+        "desc": "La caméra reste allumée pendant l'épreuve et toute sortie de page est enregistrée dans le rapport de session."
       },
       {
-        "title": "Tirage aléatoire sécurisé & bilan immédiat",
-        "desc": "Vous recevez un tirage unique depuis la banque de questions, un score instantané (Admis / Refusé), les explications et le suivi d'émission de l'attestation."
+        "title": "Tirage aléatoire et résultat immédiat",
+        "desc": "Vous recevez une série unique de questions, un score instantané (Admis / Refusé) et le détail de chaque correction."
       }
     ]
   },
   "paymentSection": {
     "title": "Un tarif unique, réglé à votre rythme",
-    "subtitle": "Sans abonnement mensuel ni frais cachés. Vous connaissez le montant exact de votre catégorie avant toute inscription.",
+    "subtitle": "Aucun abonnement mensuel ni frais cachés. Le montant exact s'affiche avant votre inscription.",
     "refundLink": "Voir la politique de remboursement (14 jours) →",
     "plans": [
       {
-        "title": "Paiement intégral (100%)",
-        "badge": "Cours + Examen débloqués immédiatement",
-        "desc": "Réglez en une seule fois le tarif de votre catégorie et suivez cours et examen à votre rythme.",
+        "title": "Paiement en une fois (100 %)",
+        "badge": "Cours + Examen ouverts tout de suite",
+        "desc": "Réglez le montant complet en une seule fois et avancez sans attendre.",
         "points": [
           "Accès immédiat à tous les chapitres, audios et tests",
-          "Éligibilité financière immédiate pour la salle d'examen",
-          "Reçu fiscal automatique envoyé par e-mail"
+          "Accès débloqué à la salle d'examen dès que vous êtes prêt",
+          "Reçu envoyé automatiquement par e-mail"
         ]
       },
       {
-        "title": "Paiement en 2 à 3 tranches",
-        "badge": "Débloquez les cours dès la 1re tranche",
-        "desc": "Répartissez le montant sans frais supplémentaires. L'examen s'active dès que le solde est réglé à 100 %.",
+        "title": "Paiement en 2 ou 3 tranches",
+        "badge": "Démarrez dès le 1er versement",
+        "desc": "Étalez votre règlement sans frais supplémentaires. L'examen s'active dès que le solde est complété.",
         "points": [
-          "La première tranche ouvre tous les cours et évaluations adaptatives",
-          "Réglez le solde en 1 ou 2 versements quand vous êtes prêt",
-          "Déblocage transparent de l'examen après paiement complet"
+          "Le premier versement ouvre tous les cours et révisions",
+          "Réglez le reste en 1 ou 2 fois quand vous le souhaitez",
+          "Ouverture automatique de l'examen après paiement complet"
         ]
       }
     ]
   },
   "certSection": {
-    "title": "L'attestation arrive par e-mail",
-    "subtitleBefore": "Après l'examen, votre attestation de réussite est envoyée par e-mail sous 3 jours maximum. Elle comporte un numéro unique et un code QR vérifiable sur",
-    "verifyLink": "la page publique de vérification",
-    "facts": ["Numéro de série unique", "Code QR sur le document", "Vérification publique sans compte", "Par e-mail sous 3 jours max."],
-    "note": "L'attestation PermiStart confirme le résultat obtenu sur la plateforme. Elle ne constitue pas un permis de conduire officiel."
+    "title": "Votre attestation envoyée par e-mail",
+    "subtitleBefore": "Après réussite à l'examen, votre attestation PDF arrive par e-mail sous 3 jours maximum, avec un numéro unique et un code QR contrôlable sur",
+    "verifyLink": "la page de vérification",
+    "facts": ["Numéro de série unique", "Code QR vérifiable", "Consultation publique sans compte", "Envoi par e-mail sous 3 jours max."],
+    "note": "L'attestation PermiStart certifie votre réussite sur la plateforme. Elle ne remplace pas un permis de conduire officiel."
   },
   "testimonialsSection": {
     "title": "Avis de nos candidats",
-    "subtitle": "Une préparation à votre rythme, en Roumanie comme dans la diaspora, avec suivi précis par chapitres.",
+    "subtitle": "Retours de candidats formés en ligne sur nos chapitres, l'accompagnement audio et la simplicité de la plateforme.",
     "cta": "Vérifier une attestation QR",
-    "prev": "Témoignage précédent",
-    "next": "Témoignage suivant",
+    "prev": "Avis précédent",
+    "next": "Avis suivant",
     "ratingOutOf": "Note {{rating}} sur 5"
   },
   "faqSection": {
     "title": "Questions fréquentes",
-    "subtitleBefore": "Vous ne trouvez pas votre réponse ? Consultez",
+    "subtitleBefore": "Besoin d'aide ? Consultez",
     "allQuestions": "toutes les questions",
     "or": "ou",
     "writeUs": "écrivez-nous directement",
     "items": [
       {
-        "q": "Pourquoi se préparer et passer le test sur PermiStart ?",
-        "a": "PermiStart offre une formation structurée par chapitres avec de vraies photos routières, un lecteur audio et un moteur adaptatif ciblant vos points faibles avant l'épreuve surveillée."
+        "q": "Pourquoi choisir PermiStart pour préparer mon code ?",
+        "a": "PermiStart propose des cours clairs par chapitres avec de vraies photos de circulation, un lecteur audio et une révision ciblée sur vos points faibles avant l'examen."
       },
       {
         "q": "À quoi sert l'attestation de réussite PermiStart ?",
-        "a": "L'attestation PDF dotée d'un numéro unique et d'un code QR vérifiable atteste que vous avez suivi le programme et réussi l'examen théorique en ligne. Elle peut être présentée à un moniteur ou un employeur."
+        "a": "Ce document PDF doté d'un numéro unique et d'un code QR atteste que vous avez suivi la formation et réussi le test théorique en ligne sur notre plateforme."
       },
       {
-        "q": "Puis-je payer en plusieurs tranches sans abonnement ?",
-        "a": "Oui, aucun abonnement mensuel n'est facturé. La première tranche débloque les cours immédiatement et le solde peut être réglé en 1 à 2 versements avant l'examen."
+        "q": "Puis-je payer en plusieurs fois sans abonnement ?",
+        "a": "Oui. Il n'y a aucun abonnement mensuel : vous payez uniquement votre catégorie, en une fois ou en 2 à 3 tranches. La première tranche ouvre immédiatement tous les cours."
       },
       {
         "q": "Pourquoi demandez-vous une pièce d'identité et un selfie ?",
-        "a": "Afin de garantir la crédibilité de l'attestation vérifiée par QR, nous confirmons l'identité du candidat. Les fichiers sont chiffrés et supprimés automatiquement au bout de 30 jours (RGPD)."
+        "a": "Pour garantir l'authenticité de chaque attestation vérifiée par QR, nous confirmons l'identité du candidat. Vos fichiers sont chiffrés et supprimés automatiquement au bout de 30 jours."
       }
     ]
   },
   "finalCta": {
-    "title": "Choisissez votre catégorie et commencez aujourd'hui.",
-    "subtitle": "La demande d'inscription prend deux minutes. Consultez le tarif exact et accédez rapidement à votre formation.",
+    "title": "Prêt à démarrer votre formation ?",
+    "subtitle": "Choisissez votre catégorie, consultez les tarifs en un coup d'œil et inscrivez-vous en deux minutes.",
     "cta1": "Choisir ma catégorie",
-    "cta2": "Voir tous les tarifs"
+    "cta2": "Voir les catégories et tarifs"
   },
   "signupPage": {
-    "title": "Formulaire d'inscription",
-    "subtitle": "Remplissez cette demande pour la catégorie souhaitée. Aucun paiement n'est prélevé en ligne maintenant — notre équipe vous confirme l'accès et les modalités sous 24 heures.",
+    "title": "Demande d'inscription",
+    "subtitle": "Remplissez ce formulaire pour la catégorie de votre choix. Aucun montant n'est débité maintenant : notre équipe vous confirme l'accès sous 24 heures.",
     "alreadyAccount": "Vous avez déjà un compte ?",
     "loginHere": "Se connecter",
     "fullName": "Nom complet",
@@ -252,51 +302,51 @@
     "phone": "Téléphone",
     "phonePh": "ex. +33 6 00 00 00 00",
     "country": "Pays de résidence",
-    "address": "Adresse de domicile",
+    "address": "Adresse",
     "addressPh": "Ville, rue ou pays",
     "profession": "Profession",
     "professionPh": "ex. Chauffeur, étudiant, technicien",
-    "category": "Catégorie de permis souhaitée",
+    "category": "Catégorie souhaitée",
     "topic": "Objet de la demande",
     "topics": [
-      "Inscription préparation théorique + évaluation en ligne",
-      "Formation complète à distance (Diaspora)",
-      "Informations paiement en 2–3 tranches et accès cours",
-      "Autre demande concernant les catégories AM–DE"
+      "Inscription à la formation théorique en ligne",
+      "Formation complète à distance",
+      "Renseignements sur le paiement en 2 ou 3 tranches",
+      "Autre demande concernant les catégories A, B, C ou D"
     ],
     "message": "Message et précisions",
-    "messagePh": "Précisez votre catégorie, vos préférences de paiement en tranches ou votre disponibilité...",
+    "messagePh": "Indiquez la catégorie souhaitée, vos préférences de paiement ou vos disponibilités...",
     "consentBefore": "J'ai lu et j'accepte les",
     "terms": "Conditions générales",
     "and": "et la",
     "privacy": "Politique de confidentialité (RGPD)",
-    "submit": "Envoyer ma demande d'inscription",
+    "submit": "Envoyer ma demande",
     "submitting": "Envoi en cours...",
-    "summaryTitle": "Résumé du tarif",
-    "totalFee": "Tarif total formation",
-    "installments": "Ou en {{n}} tranches, à partir de",
+    "summaryTitle": "Récapitulatif du tarif",
+    "totalFee": "Tarif de la formation",
+    "installments": "Ou en {{n}} tranches, dès",
     "firstInstallment": "1re tranche",
     "examOnline": "Examen théorique en ligne",
     "examSpec": "{{q}} questions · seuil {{pass}}/{{q}}",
-    "noImmediateTitle": "Aucun paiement en ligne requis à l'inscription",
-    "noImmediateBody": "Ce formulaire transmet votre demande à l'équipe PermiStart. Nous validons votre dossier et les modalités de règlement avant d'activer l'accès.",
+    "noImmediateTitle": "Aucun paiement en ligne immédiat",
+    "noImmediateBody": "Votre demande est transmise à notre équipe qui vérifie votre dossier et vous envoie les modalités d'accès.",
     "successTitle": "Demande enregistrée avec succès",
     "successRef": "Référence",
-    "successBody": "Merci {{name}}. Votre demande pour {{category}} ({{country}}) a bien été transmise à l'équipe PermiStart. Vous recevrez une réponse sur {{email}} ou au {{phone}} sous 24 heures ouvrées — sans aucun frais débité maintenant.",
+    "successBody": "Merci {{name}}. Votre demande pour {{category}} ({{country}}) a bien été transmise à notre équipe. Vous recevrez une réponse sur {{email}} ou au {{phone}} sous 24 heures ouvrées.",
     "backCategories": "Retour aux catégories",
     "sendAnother": "Envoyer une autre demande"
   },
   "contactPage": {
-    "heroTitle": "Support direct pour les candidats.",
-    "heroSubtitle": "Pour toute question sur votre dossier, les paiements en tranches, la vérification d'identité (KYC), les remboursements ou les attestations QR, notre équipe vous répond par e-mail.",
-    "heroCta": "Consulter la FAQ",
-    "directTitle": "Canaux directs",
-    "directSubtitle": "Choisissez le sujet adapté dans le formulaire ou écrivez-nous directement aux adresses ci-dessous.",
-    "supportLabel": "Support général & paiements",
-    "dpoLabel": "Protection des données (RGPD / KYC)",
-    "operatorLabel": "Opérateur de la plateforme",
+    "heroTitle": "Notre équipe à votre écoute.",
+    "heroSubtitle": "Une question sur une catégorie, le paiement en tranches, la vérification d'identité ou une attestation ? Écrivez-nous directement.",
+    "heroCta": "Voir la FAQ",
+    "directTitle": "Coordonnées directes",
+    "directSubtitle": "Choisissez l'objet de votre demande ou contactez-nous par e-mail.",
+    "supportLabel": "Support candidats & paiements",
+    "dpoLabel": "Protection des données (RGPD)",
+    "operatorLabel": "Éditeur de la plateforme",
     "refundsLink": "Politique de remboursement",
-    "verifyLink": "Vérifier une attestation QR",
+    "verifyLink": "Vérifier une attestation",
     "formName": "Nom et prénom",
     "formNamePh": "ex. Andrei Popescu",
     "formEmail": "Adresse e-mail",
@@ -304,150 +354,150 @@
     "formTopic": "Objet",
     "topics": [
       "Question générale",
-      "Inscription et catégories de permis",
-      "Paiement en tranches / reçu Stripe",
+      "Inscription et catégories",
+      "Paiement en tranches / reçu",
       "Vérification d'identité (KYC)",
-      "Attestation de réussite et code QR",
+      "Attestation et code QR",
       "Demande de remboursement"
     ],
     "formMessage": "Message",
-    "formMessagePh": "Décrivez votre question ou demande...",
+    "formMessagePh": "Expliquez-nous votre besoin...",
     "submit": "Envoyer le message",
     "submitting": "Envoi en cours...",
     "sentToast": "Message envoyé",
-    "sentMsg": "Votre message a bien été enregistré. Nous vous répondrons par e-mail rapidement."
+    "sentMsg": "Votre message a bien été reçu. Nous vous répondrons très rapidement."
   },
   "servicesPage": {
-    "heroTitle": "Des services pensés pour une préparation claire, du premier chapitre à l'attestation.",
-    "heroSubtitle": "Tout ce qu'il faut pour réussir la préparation théorique : cours illustrés et audio, évaluation adaptative, examen surveillé et vérification instantanée par code QR.",
-    "heroCta1": "Choisir une catégorie",
+    "heroTitle": "Des services pensés pour vous mener jusqu'à l'examen.",
+    "heroSubtitle": "Cours clairs avec photos et audio, entraînement ciblé, paiement flexible et examen surveillé en ligne.",
+    "heroCta1": "Voir les catégories",
     "heroCta2": "Contacter l'équipe",
     "blocks": [
       {
-        "title": "Préparation théorique structurée pour 15 catégories européennes",
-        "body": "Parcourez le code de la route par chapitres clairs illustrés de vraies photos routières. Chaque leçon intègre une lecture audio et un test d'entraînement avec explication juridique détaillée.",
+        "title": "Une vraie préparation complète pour les catégories A, B, C et D",
+        "body": "Suivez des leçons structurées par chapitres avec de vraies photographies de la route, une lecture audio complète et des explications claires pour chaque question.",
         "cta": "Voir les catégories et tarifs"
       },
       {
-        "title": "Formation flexible en ligne pour les candidats locaux et la diaspora",
-        "body": "Étudiez à distance depuis n'importe quel pays européen sur mobile ou ordinateur, sans horaire imposé. Réglez le tarif unique en une fois ou en 2 à 3 tranches dès le premier jour.",
-        "cta": "Faire une demande d'inscription"
+        "title": "Formation 100 % en ligne, souple et sans abonnement",
+        "body": "Étudiez où vous voulez, sur téléphone ou ordinateur. Réglez le tarif unique en une fois ou en 2 à 3 tranches et accédez aux cours dès le premier jour.",
+        "cta": "Commencer l'inscription"
       },
       {
-        "title": "Évaluation adaptative, examen surveillé et attestation QR",
-        "body": "Le moteur adaptatif vous fait réviser exactement vos points faibles avant l'examen final chronométré à 60 secondes par question. Après réussite, vous recevez votre attestation PDF avec code QR vérifiable en ligne.",
-        "cta": "Vérifier une attestation QR"
+        "title": "Entraînement adaptatif, examen surveillé et attestation QR",
+        "body": "Notre moteur cible vos lacunes avant l'épreuve finale chronométrée. Après réussite, recevez votre attestation PDF avec code QR vérifiable en ligne.",
+        "cta": "Vérifier une attestation"
       }
     ],
     "support": [
       {
         "title": "Inscription par catégorie",
-        "body": "Consultez les tarifs réels pour toutes les catégories européennes (AM – DE) et choisissez le paiement intégral ou en tranches.",
+        "body": "Consultez nos tarifs transparents pour chaque catégorie et choisissez le paiement en une fois ou en tranches.",
         "cta": "Voir les catégories et tarifs"
       },
       {
-        "title": "Discuter avec notre équipe",
-        "body": "Des questions sur les chapitres, la vérification KYC, la facturation ou les règles d'examen ?",
-        "cta": "Envoyer un message à l'équipe"
+        "title": "Échanger avec notre équipe",
+        "body": "Des questions sur les chapitres, le règlement ou le déroulement de l'examen ?",
+        "cta": "Nous envoyer un message"
       },
       {
         "title": "Assistance WhatsApp",
-        "body": "Notre équipe répond rapidement sur WhatsApp pour accompagner les candidats dans toute l'Europe.",
-        "cta": "Ouvrir la discussion WhatsApp"
+        "body": "Une réponse rapide sur WhatsApp pour accompagner votre inscription et votre formation.",
+        "cta": "Ouvrir WhatsApp"
       }
     ],
     "testimonialsTitle": "Avis de nos candidats",
-    "testimonialsSubtitle": "Retours vérifiés sur la formation par chapitres, le paiement en tranches et l'attestation par code QR.",
-    "verifyCta": "Vérifier une attestation QR"
+    "testimonialsSubtitle": "Retours vérifiés sur nos cours, le paiement en tranches et l'attestation QR.",
+    "verifyCta": "Vérifier une attestation"
   },
   "aboutPage": {
-    "heroTitle": "Conçu pour les candidats qui veulent vraiment comprendre la route.",
-    "heroSubtitle": "PermiStart associe des leçons structurées selon le code de la route européen à de véritables photographies routières et un examen surveillé en ligne.",
+    "heroTitle": "Une auto-école en ligne conçue pour comprendre la route.",
+    "heroSubtitle": "Des leçons visuelles, une écoute audio fluide et un accompagnement honnête jusqu'à l'examen théorique.",
     "heroCta1": "Voir les catégories et tarifs",
-    "heroCta2": "Contacter l'équipe",
-    "aboutHeading": "À propos de nous",
+    "heroCta2": "Nous contacter",
+    "aboutHeading": "À propos de PermiStart",
     "directorRole": "Directrice générale PermiStart",
-    "directorP1": "Passionnée par la sécurité routière et la formation sérieuse des futurs conducteurs, Irina Ionescu a piloté le lancement de PermiStart avec un objectif simple : offrir aux candidats locaux et de la diaspora une préparation théorique structurée, claire et sans coûts cachés.",
-    "directorP2": "La plateforme couvre les 15 catégories européennes — de AM, A1, A2, A et B1, B, BE jusqu'aux catégories professionnelles C1, C1E, C, CE, D1, D1E, D et DE — avec leçons photo, lecture audio, test adaptatif et attestation électronique par code QR.",
-    "teamTitle": "Membres de l'équipe",
-    "teamSubtitle": "Les spécialistes qui supervisent les contenus pédagogiques, la conformité RGPD et l'accompagnement quotidien des candidats.",
+    "directorP1": "Animée par la sécurité routière et la clarté pédagogique, Irina Ionescu a créé PermiStart pour offrir à chaque candidat une préparation structurée, accessible et sans frais cachés.",
+    "directorP2": "La plateforme couvre toutes les catégories — deux-roues (A), voitures (B), poids lourds (C) et autocars (D) — avec photos réelles, lecture audio, révision ciblée et attestation vérifiable par code QR.",
+    "teamTitle": "Notre équipe",
+    "teamSubtitle": "Les personnes qui conçoivent les cours, veillent à la protection de vos données et vous accompagnent au quotidien.",
     "leadRole": "Formateur principal en code de la route",
-    "leadTag": "15 catégories · AM – DE",
-    "leadBio": "Conçoit les chapitres pédagogiques, les explications réglementaires et les mises en situation photo pour toutes les catégories européennes.",
+    "leadTag": "Catégories A · B · C · D",
+    "leadBio": "Conçoit les chapitres pédagogiques, les explications réglementaires et les mises en situation photo.",
     "members": [
       {
-        "role": "Conseillère juridique & Conformité RGPD",
-        "tag": "Audit & KYC 30 jours",
-        "bio": "Veille à la transparence contractuelle, aux remboursements et à la suppression automatique des pièces d'identité sous 30 jours."
+        "role": "Conseillère juridique & RGPD",
+        "tag": "Protection des données",
+        "bio": "Veille à la clarté des conditions de paiement, de remboursement et à la suppression automatique des pièces sous 30 jours."
       },
       {
-        "role": "Secrétaire générale & Support candidats",
-        "tag": "National & Diaspora",
-        "bio": "Assure le suivi direct avec chaque candidat depuis la demande d'inscription jusqu'à la délivrance de l'attestation QR."
+        "role": "Coordination & Support candidats",
+        "tag": "Accompagnement direct",
+        "bio": "Suit chaque candidat de son inscription jusqu'à l'envoi de son attestation."
       }
     ],
-    "visionTitle": "Une expérience d'apprentissage personnalisée",
-    "visionQuote": "On ne maîtrise pas le code de la route en mémorisant des séries isolées au hasard. Nous avons conçu PermiStart pour que chaque candidat avance chapitre par chapitre, comprenne chaque règle et aborde son examen avec confiance.",
-    "col1Title": "Progression structurée, sans frais cachés",
-    "col1Body": "Nous avons réuni cours écrits, lecture audio, panneaux photographiés sur route réelle et évaluation finale dans un seul espace accessible sur mobile et ordinateur.",
-    "col2Title": "Évaluation adaptative et traçabilité QR",
-    "col2Body": "Notre moteur cible précisément les notions à consolider avant l'épreuve surveillée. Une fois validée, l'attestation électronique avec code QR est vérifiable en ligne en quelques secondes.",
-    "statsTitle": "Repères clés PermiStart",
-    "principlesTitle": "Nos principes de fonctionnement",
-    "principlesSubtitle": "Chaque règle d'accès, de tarification et de confidentialité est affichée avant inscription.",
+    "visionTitle": "Apprendre efficacement, sans bachotage inutile",
+    "visionQuote": "On ne maîtrise pas le code de la route en cliquant au hasard sur des séries isolées. Nous avons voulu un parcours clair où chaque règle est expliquée simplement.",
+    "col1Title": "Progression claire, sans abonnement",
+    "col1Body": "Cours écrits, lecture audio, panneaux photographiés sur route réelle et tests d'entraînement sont réunis au même endroit, sur mobile comme sur ordinateur.",
+    "col2Title": "Révision ciblée et attestation vérifiable",
+    "col2Body": "Les questions reviennent sur les points à consolider avant l'épreuve finale. Une fois validée, votre attestation électronique est vérifiable en ligne par code QR.",
+    "statsTitle": "PermiStart en chiffres",
+    "principlesTitle": "Nos engagements",
+    "principlesSubtitle": "Des règles simples, affichées avant toute inscription.",
     "principles": [
       {
-        "title": "Aucun abonnement caché",
-        "body": "Vous réglez un tarif unique selon la catégorie choisie (AM–DE), en une fois ou en 2 à 3 tranches transparentes."
+        "title": "Tarifs clairs, zéro abonnement",
+        "body": "Un tarif unique selon votre catégorie, réglable en une fois ou en 2 à 3 tranches sans frais cachés."
       },
       {
-        "title": "Compréhension réelle, zéro bachotage",
-        "body": "L'évaluation adaptative revient sur vos erreurs avant de débloquer l'examen final."
+        "title": "Comprendre plutôt que mémoriser",
+        "body": "La révision adaptative vous aide à corriger vos erreurs avant de passer l'examen."
       },
       {
-        "title": "Transparence juridique totale",
-        "body": "L'attestation PermiStart certifie votre réussite sur la plateforme sans se substituer au permis officiel."
+        "title": "Transparence totale",
+        "body": "L'attestation PermiStart valide votre parcours sur la plateforme, sans se substituer au permis officiel."
       },
       {
-        "title": "Protection des données RGPD",
-        "body": "Les justificatifs d'identité KYC sont chiffrés et automatiquement purgés après 30 jours maximum."
+        "title": "Données protégées (RGPD)",
+        "body": "Les justificatifs d'identité sont chiffrés et supprimés automatiquement après 30 jours."
       }
     ],
-    "operatorTitle": "Opérateur et transparence légale",
-    "operatorSubtitle": "Plateforme opérée dans l'Union européenne avec paiements sécurisés Stripe et hébergement conforme au RGPD.",
+    "operatorTitle": "Informations légales",
+    "operatorSubtitle": "Plateforme opérée dans l'Union européenne avec paiements sécurisés via Stripe.",
     "privacyCta": "Politique de confidentialité"
   },
   "categoriesPage": {
-    "heroTitle": "Choisissez la catégorie. Tarifs affichés d'emblée.",
-    "heroSubtitle": "Les 15 catégories européennes avec cours dédiés, révision adaptative et examen surveillé. Un tarif unique par catégorie — en une fois ou en tranches, sans abonnement.",
-    "startWithB": "Commencer Catégorie B",
-    "compareAll": "Comparer toutes les catégories",
-    "twoWheels": "Deux-roues",
-    "cars": "Voitures",
-    "heavy": "Camions & Bus",
+    "heroTitle": "Choisissez votre catégorie. Tarifs clairs dès le départ.",
+    "heroSubtitle": "Deux-roues, voitures, poids lourds ou autocars : un tarif unique par catégorie, payable en une fois ou en tranches.",
+    "startWithB": "Démarrer Catégorie B",
+    "compareAll": "Voir toutes les catégories",
+    "twoWheels": "Catégorie A · Moto",
+    "cars": "Catégorie B · Voiture",
+    "heavy": "Catégories C & D",
     "from": "dès",
     "filters": {
       "all": "Toutes",
-      "moto": "Motos & Cyclo",
-      "cars": "Voitures",
-      "trucks": "Camions",
-      "buses": "Autobus"
+      "moto": "Motos (A)",
+      "cars": "Voitures (B)",
+      "trucks": "Camions (C)",
+      "buses": "Bus & Cars (D)"
     },
     "currencyToggle": "Devise affichée",
-    "detailsCta": "Détails catégorie",
-    "enrollCta": "Demander l'inscription",
+    "detailsCta": "Détails et chapitres",
+    "enrollCta": "S'inscrire",
     "ageLabel": "Âge min.",
     "yearsSuffix": "ans",
     "examLabel": "Examen",
     "questionsSuffix": "questions",
     "passMarkLabel": "Seuil requis",
     "firstInstallment": "1re tranche dès",
-    "includedTitle": "Inclus dans le tarif de chaque catégorie",
+    "includedTitle": "Inclus dans chaque formation",
     "included": [
-      "Tous les chapitres avec photos réelles et lecteur audio",
-      "Évaluation adaptative illimitée + bilan global de préparation",
-      "Session d'examen en ligne surveillée avec résultat immédiat",
-      "Attestation de réussite PDF PermiStart avec code QR vérifiable"
+      "Tous les chapitres illustrés avec lecture audio",
+      "Révision adaptative illimitée et bilan de niveau",
+      "Examen en ligne surveillé avec résultat immédiat",
+      "Attestation PDF avec code QR vérifiable"
     ]
   }
 }

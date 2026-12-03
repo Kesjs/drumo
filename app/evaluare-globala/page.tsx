@@ -24,7 +24,7 @@ export default async function GlobalEvaluationPage() {
             <p>Achită prima tranșă pentru a susține evaluarea globală.</p>
             <Link
               href="/plata"
-              className="mt-3 inline-flex min-h-[40px] items-center rounded border-2 border-asphalt bg-signal px-4 text-xs font-semibold text-asphalt"
+              className="mt-3 inline-flex min-h-[40px] items-center rounded-lg bg-signal px-4 text-xs font-semibold text-white hover:bg-signal-deep"
             >
               Mergi la plată
             </Link>

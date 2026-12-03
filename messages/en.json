@@ -1,5 +1,6 @@
 {
   "brand": "PermiStart",
+  "brandTagline": "online driving theory",
   "locale": "en-GB",
   "nav": {
     "categories": "Categories",
@@ -34,11 +35,60 @@
     "platformCol": "Platform",
     "infoCol": "Information",
     "legalCol": "Legal documents",
+    "linksCol": "Quick links",
     "terms": "Terms & conditions",
     "privacy": "Privacy (GDPR)",
     "cookies": "Cookies",
     "refunds": "Refund policy",
+    "ctaBannerTitle": "Have questions? Our team is available 24/7.",
+    "ctaBannerBtn": "Contact us",
+    "newsletterTitle": "Newsletter",
+    "newsletterDesc": "Receive updates on driving courses, road rules and training offers.",
+    "newsletterPlaceholder": "Your email address",
+    "newsletterBtn": "Subscribe",
+    "newsletterSuccess": "Subscribed successfully!",
+    "newsletterError": "Please enter a valid email address.",
+    "copyright": "© PermiStart 2026",
     "disclaimer": "The PermiStart completion certificate confirms your result on the platform. It is not a driving licence and does not replace the official examination held by competent authorities."
+  },
+  "floating": {
+    "backToTop": "Back to top",
+    "whatsapp": "Chat with us on WhatsApp"
+  },
+  "paymentBadges": {
+    "ariaLabel": "Accepted payment methods",
+    "processedBy": "Processed securely via",
+    "autoReceipt": "Automatic email receipt"
+  },
+  "heroSlides": [
+    {
+      "badge": "Online driving prep",
+      "title": "Master road rules and pass online, at your pace.",
+      "subtitle": "Real road photos, full audio lessons and supervised testing from home.",
+      "ctaPrimary": "View categories & prices",
+      "ctaSecondary": "Enroll now"
+    },
+    {
+      "badge": "Categories A · B · C · D",
+      "title": "All European categories with transparent fees.",
+      "subtitle": "Motorcycles, cars, trucks or buses — pick your category and start today.",
+      "ctaPrimary": "Explore categories",
+      "ctaSecondary": "How it works"
+    },
+    {
+      "badge": "Local & across Europe",
+      "title": "Study anywhere, take the test when ready.",
+      "subtitle": "Adaptive practice focused on your weak spots, chapter by chapter.",
+      "ctaPrimary": "Start enrollment",
+      "ctaSecondary": "Contact our team"
+    }
+  ],
+  "homeVideo": {
+    "title": "Build real road confidence, step by step.",
+    "subtitle": "Practical road situations, clear audio lessons and adaptive tests tailored to your category — with zero monthly subscription.",
+    "cta": "View categories & prices",
+    "secondaryCta": "How it works",
+    "videoLabel": "PermiStart driving preparation preview"
   },
   "legal": {
     "documentName": "PermiStart completion certificate",

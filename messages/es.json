@@ -1,5 +1,6 @@
 {
   "brand": "PermiStart",
+  "brandTagline": "examen teórico online",
   "locale": "es-ES",
   "nav": {
     "categories": "Categorías",
@@ -34,11 +35,60 @@
     "platformCol": "Plataforma",
     "infoCol": "Información",
     "legalCol": "Documentos legales",
+    "linksCol": "Enlaces rápidos",
     "terms": "Términos y condiciones",
     "privacy": "Privacidad (RGPD)",
     "cookies": "Cookies",
     "refunds": "Política de reembolso",
+    "ctaBannerTitle": "¿Tienes dudas? Estamos disponibles 24/7.",
+    "ctaBannerBtn": "Contáctanos",
+    "newsletterTitle": "Boletín",
+    "newsletterDesc": "Recibe novedades sobre cursos, normativa vial y nuestras formaciones.",
+    "newsletterPlaceholder": "Tu correo electrónico",
+    "newsletterBtn": "Suscribirse",
+    "newsletterSuccess": "¡Suscripción confirmada!",
+    "newsletterError": "Introduce un correo electrónico válido.",
+    "copyright": "© PermiStart 2026",
     "disclaimer": "El certificado de superación PermiStart acredita el resultado obtenido en la plataforma. No es un permiso de conducción y no sustituye al examen oficial de las autoridades competentes."
+  },
+  "floating": {
+    "backToTop": "Volver arriba",
+    "whatsapp": "Escríbenos por WhatsApp"
+  },
+  "paymentBadges": {
+    "ariaLabel": "Métodos de pago aceptados",
+    "processedBy": "Procesado de forma segura por",
+    "autoReceipt": "Recibo automático por correo"
+  },
+  "heroSlides": [
+    {
+      "badge": "Auto-escuela teórica online",
+      "title": "Aprende el código vial y aprueba desde casa.",
+      "subtitle": "Lecciones con fotos reales, audio completo y examen supervisado a tu ritmo.",
+      "ctaPrimary": "Ver categorías y tarifas",
+      "ctaSecondary": "Inscribirse"
+    },
+    {
+      "badge": "Categorías A · B · C · D",
+      "title": "Todas las categorías europeas con precios claros.",
+      "subtitle": "Motos, coches, camiones o autobuses: elige tu permiso y empieza hoy.",
+      "ctaPrimary": "Explorar categorías",
+      "ctaSecondary": "Cómo funciona"
+    },
+    {
+      "badge": "En todo momento y lugar",
+      "title": "Estudia donde quieras y examínate cuando estés listo.",
+      "subtitle": "Repaso adaptativo sobre tus puntos débiles, capítulo a capítulo.",
+      "ctaPrimary": "Solicitar inscripción",
+      "ctaSecondary": "Contactar equipo"
+    }
+  ],
+  "homeVideo": {
+    "title": "Domina la carretera desde la primera lección.",
+    "subtitle": "Situaciones reales de tráfico, audio claro y tests adaptados a tu categoría, sin suscripción mensual.",
+    "cta": "Ver categorías y tarifas",
+    "secondaryCta": "Cómo funciona",
+    "videoLabel": "Presentación de formación vial PermiStart"
   },
   "legal": {
     "documentName": "certificado de superación PermiStart",

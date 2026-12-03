@@ -230,13 +230,6 @@ export function CategoriesShowcase({ categories }: { categories: SeedCategory[] 
   const catB = categories.find((cat) => cat.code === "B");
   const catBPrices = catB ? priceParts(catB, currency, t.locale) : null;
 
-  const minPriceFor = (groups: CategoryGroupKey[]) => {
-    const matches = categories.filter((cat) => groups.includes(getCategoryMedia(cat.code).group));
-    if (matches.length === 0) return "";
-    const minVal = Math.min(...matches.map((cat) => (currency === "RON" ? cat.fee_ron : cat.fee_eur)));
-    return `${c.from} ${formatMoney(minVal, currency, t.locale)}`;
-  };
-
   const includedPerFee = [
     { Icon: BookOpenIcon, t: c.included[0] ?? "" },
     { Icon: ShieldCheckIcon, t: c.included[1] ?? "" },
@@ -258,45 +251,19 @@ export function CategoriesShowcase({ categories }: { categories: SeedCategory[] 
         />
 
         <div className="mx-auto w-full max-w-6xl px-5 pb-12 pt-28 sm:pb-16">
-          <div className="grid items-end gap-8 lg:grid-cols-[1.1fr_0.9fr]">
-            <div>
-              <h1 className="max-w-[18ch] font-cond text-4xl font-bold leading-[1.04] tracking-[-0.02em] text-white sm:text-5xl lg:text-6xl">
-                <SplitWords key={locale} text={c.heroTitle} />
-              </h1>
-              <p className="mt-4 max-w-[50ch] text-base text-white/90 sm:text-lg">{c.heroSubtitle}</p>
-              <div className="mt-7 flex flex-wrap gap-3">
-                <Link href="/inscriere?cat=B" className={btnPrimary}>
-                  {c.startWithB} · {catBPrices ? catBPrices.totalFormatted : "1 100 €"}
-                </Link>
-                <a href="#lista-categorii" className={btnGhostDark}>
-                  <span>{c.compareAll}</span>
-                  <ArrowDownIcon className="h-4 w-4" aria-hidden="true" />
-                </a>
-              </div>
-            </div>
-
-            <div className="grid grid-cols-1 divide-y divide-white/15 rounded-2xl border border-white/20 bg-asphalt/90 p-5 backdrop-blur-sm sm:grid-cols-3 sm:gap-3 sm:divide-x sm:divide-y-0">
-              <div className="pb-3 sm:pb-0 sm:pr-3">
-                <div className="font-mono text-xs text-white/70">{c.twoWheels}</div>
-                <div className="mt-1 font-cond text-2xl font-bold tabular-nums text-white">
-                  {minPriceFor(["moto"])}
-                </div>
-                <div className="mt-0.5 text-xs text-white/75">AM · A1 · A2 · A</div>
-              </div>
-              <div className="py-3 sm:px-3 sm:py-0">
-                <div className="font-mono text-xs text-white/70">{c.cars}</div>
-                <div className="mt-1 font-cond text-2xl font-bold tabular-nums text-signal-light">
-                  {minPriceFor(["auto"])}
-                </div>
-                <div className="mt-0.5 text-xs text-white/75">B1 · B · BE</div>
-              </div>
-              <div className="pt-3 sm:pl-3 sm:pt-0">
-                <div className="font-mono text-xs text-white/70">{c.heavy}</div>
-                <div className="mt-1 font-cond text-2xl font-bold tabular-nums text-white">
-                  {minPriceFor(["camioane", "autobuze"])}
-                </div>
-                <div className="mt-0.5 text-xs text-white/75">C1–CE · D1–DE</div>
-              </div>
+          <div className="max-w-3xl">
+            <h1 className="max-w-[18ch] font-cond text-4xl font-bold leading-[1.04] tracking-[-0.02em] text-white sm:text-5xl lg:text-6xl">
+              <SplitWords key={locale} text={c.heroTitle} />
+            </h1>
+            <p className="mt-4 max-w-[50ch] text-base text-white/90 sm:text-lg">{c.heroSubtitle}</p>
+            <div className="mt-7 flex flex-wrap gap-3">
+              <Link href="/inscriere?cat=B" className={btnPrimary}>
+                {c.startWithB} · {catBPrices ? catBPrices.totalFormatted : "1 100 €"}
+              </Link>
+              <a href="#lista-categorii" className={btnGhostDark}>
+                <span>{c.compareAll}</span>
+                <ArrowDownIcon className="h-4 w-4" aria-hidden="true" />
+              </a>
             </div>
           </div>
         </div>

@@ -484,11 +484,7 @@ export function About() {
     <section id="despre-noi" className="border-y border-line bg-chalk py-20 sm:py-24">
       <div className="mx-auto grid max-w-6xl items-center gap-10 px-5 lg:grid-cols-[0.88fr_1.12fr] lg:gap-14">
         <Reveal>
-          <Parallax src={ABOUT_IMAGE.src} alt={ABOUT_IMAGE.alt} className="aspect-[4/3] rounded-2xl shadow-lift">
-            <div className="absolute bottom-4 left-4 right-4 rounded-xl bg-white/95 p-3.5 text-sm font-medium text-asphalt shadow-card backdrop-blur-sm sm:right-auto sm:max-w-[18rem]">
-              {x.aboutPhotoNote}
-            </div>
-          </Parallax>
+          <Parallax src={ABOUT_IMAGE.src} alt={ABOUT_IMAGE.alt} className="aspect-[4/3] rounded-2xl shadow-lift" />
         </Reveal>
 
         <div>
@@ -536,7 +532,7 @@ export function Benefits() {
   const icons = [ClockIcon, ChartBarIcon, VideoCameraIcon, DocumentCheckIcon];
   const items = x.benefits.map(([title, desc], idx) => ({ Icon: icons[idx], t: title, d: desc }));
   return (
-    <section id="servicii" className="bg-white py-20 sm:py-24">
+    <section id="servicii" className="border-b border-line bg-chalk py-20 sm:py-24">
       <div className="mx-auto max-w-6xl px-5">
         <Reveal>
           <div className="flex flex-wrap items-end justify-between gap-4">
@@ -560,7 +556,7 @@ export function Benefits() {
             <li key={title}>
               <Reveal
                 delay={i * 0.06}
-                className="group h-full rounded-2xl border border-line bg-chalk p-6 transition-all duration-300 hover:-translate-y-1 hover:border-signal/40 hover:bg-white hover:shadow-card"
+                className="group h-full rounded-2xl border border-line bg-white p-6 shadow-card transition-all duration-300 hover:-translate-y-1 hover:border-signal/40"
               >
                 <span className="grid h-12 w-12 place-items-center rounded-xl bg-signal/10 text-signal transition-colors group-hover:bg-signal group-hover:text-white">
                   <Icon className="h-6 w-6" aria-hidden="true" />

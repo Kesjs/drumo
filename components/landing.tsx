@@ -444,7 +444,7 @@ export function HomeVideoSection() {
             <video
               ref={videoRef}
               src="/media/driving-lesson.mp4"
-              poster="/media/cat-b.jpg"
+              poster="/media/sens-giratoriu-timisoara.webp"
               autoPlay
               muted
               loop

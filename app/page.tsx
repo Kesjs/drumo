@@ -3,8 +3,12 @@ import {
   Hero,
   Benefits,
   HomeVideoSection,
+  About,
+  HowItWorks,
   Journey,
   StatsBand,
+  Testimonials,
+  QuickFaq,
   FinalCta,
 } from "@/components/landing";
 import { ScrollProgress } from "@/components/motion-kit";
@@ -22,8 +26,12 @@ export default async function HomePage() {
         <Hero />
         <Benefits />
         <HomeVideoSection />
+        <About />
+        <HowItWorks />
         <Journey />
         <StatsBand />
+        <Testimonials />
+        <QuickFaq />
         <FinalCta />
       </main>
       <PublicFooter />

@@ -11,7 +11,7 @@ import {
   useScroll,
   useTransform,
 } from "framer-motion";
-import { ChevronLeft, ChevronRight, ArrowRight, Play, Pause, Check } from "lucide-react";
+import { ChevronLeft, ChevronRight, ChevronDown, ArrowRight, Play, Pause, Check } from "lucide-react";
 import {
   ArrowUpRightIcon,
   PlayIcon,
@@ -335,10 +335,7 @@ export function Hero() {
             transition={{ duration: 0.45, ease: EASE_OUT }}
             className="max-w-2xl"
           >
-            <span className="inline-flex items-center rounded-full bg-signal/90 px-3.5 py-1 text-xs font-semibold text-white shadow-card">
-              {activeSlide.badge}
-            </span>
-            <h1 className="mt-4 max-w-[16ch] font-cond text-4xl font-bold leading-[1.04] tracking-[-0.02em] text-white sm:text-5xl lg:text-6xl">
+            <h1 className="max-w-[16ch] font-cond text-4xl font-bold leading-[1.04] tracking-[-0.02em] text-white sm:text-5xl lg:text-6xl">
               {activeSlide.title}
             </h1>
             <p className="mt-3 max-w-[46ch] text-base text-white/90 sm:text-lg">{activeSlide.subtitle}</p>
@@ -443,7 +440,7 @@ export function HomeVideoSection() {
           <div className="relative overflow-hidden rounded-2xl border border-line bg-asphalt shadow-lift">
             <video
               ref={videoRef}
-              src="/media/driving-lesson.mp4"
+              src="/media/driving-lesson.webm"
               poster="/media/sens-giratoriu-timisoara.webp"
               autoPlay
               muted
@@ -846,6 +843,76 @@ export function Testimonials() {
 
       <div className="mt-8">
         <StaggerTestimonials items={items} />
+      </div>
+    </section>
+  );
+}
+
+/* ---------- quick faq ---------- */
+
+export function QuickFaq() {
+  const { t } = useI18n();
+  const faq = t.faqSection;
+  const [openIdx, setOpenIdx] = useState<number | null>(0);
+  if (!faq || faq.items.length === 0) return null;
+
+  return (
+    <section id="intrebari-frecvente" className="scroll-mt-20 border-t border-line bg-chalk py-20 sm:py-24">
+      <div className="mx-auto grid max-w-6xl gap-10 px-5 lg:grid-cols-[0.82fr_1.18fr] lg:gap-14">
+        <Reveal>
+          <h2 className="font-cond text-4xl font-bold leading-[1.06] tracking-[-0.015em] text-asphalt md:text-5xl">
+            {faq.title}
+          </h2>
+          <p className="mt-4 max-w-[44ch] text-base leading-relaxed text-mute sm:text-lg">
+            {faq.subtitleBefore}{" "}
+            <Link
+              href="/intrebari-frecvente"
+              className="font-semibold text-sign underline underline-offset-4 hover:text-asphalt"
+            >
+              {faq.allQuestions}
+            </Link>{" "}
+            {faq.or}{" "}
+            <Link
+              href="/contact"
+              className="font-semibold text-sign underline underline-offset-4 hover:text-asphalt"
+            >
+              {faq.writeUs}
+            </Link>
+            .
+          </p>
+        </Reveal>
+
+        <div className="space-y-3">
+          {faq.items.map((item, idx) => {
+            const isOpen = openIdx === idx;
+            return (
+              <div
+                key={item.q}
+                className="overflow-hidden rounded-2xl border border-line bg-white shadow-card transition-colors"
+              >
+                <button
+                  type="button"
+                  onClick={() => setOpenIdx(isOpen ? null : idx)}
+                  aria-expanded={isOpen}
+                  className="flex w-full items-center justify-between gap-4 px-5 py-4 text-left font-semibold text-asphalt transition-colors hover:bg-chalk/60 sm:px-6 sm:py-5"
+                >
+                  <span className="text-base sm:text-lg">{item.q}</span>
+                  <ChevronDown
+                    className={`h-5 w-5 shrink-0 text-mute transition-transform duration-200 ${
+                      isOpen ? "rotate-180 text-signal" : ""
+                    }`}
+                    aria-hidden="true"
+                  />
+                </button>
+                {isOpen && (
+                  <div className="border-t border-line/70 px-5 py-4 text-sm leading-relaxed text-mute sm:px-6 sm:text-base">
+                    {item.a}
+                  </div>
+                )}
+              </div>
+            );
+          })}
+        </div>
       </div>
     </section>
   );

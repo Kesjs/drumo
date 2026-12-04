@@ -14,7 +14,10 @@ export const metadata: Metadata = {
     "Înscrie-te, plătești taxa categoriei tale, înveți pe capitole cu imagini reale și audio, te evaluezi adaptiv și dai testul teoretic online.",
   manifest: "/manifest.webmanifest",
   icons: {
-    icon: "/icons/icon-192.png",
+    icon: [
+      { url: "/icon.svg", type: "image/svg+xml" },
+      { url: "/icons/icon-192.png", sizes: "192x192", type: "image/png" },
+    ],
     apple: "/icons/apple-touch-icon.png",
   },
 };

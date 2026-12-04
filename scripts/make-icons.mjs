@@ -3,21 +3,21 @@ import sharp from "sharp";
 
 const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="512" height="512" role="img" aria-label="PermiStart">
   <defs>
-    <linearGradient id="ps-grad" x1="8" y1="6" x2="56" y2="58" gradientUnits="userSpaceOnUse">
+    <linearGradient id="ps-grad" x1="6" y1="6" x2="58" y2="58" gradientUnits="userSpaceOnUse">
       <stop offset="0%" stop-color="#2563EB"/>
       <stop offset="100%" stop-color="#1E3A8A"/>
     </linearGradient>
     <clipPath id="ps-clip">
-      <circle cx="32" cy="32" r="29"/>
+      <circle cx="32" cy="32" r="32"/>
     </clipPath>
   </defs>
-  <circle cx="32" cy="32" r="29" fill="url(#ps-grad)"/>
+  <circle cx="32" cy="32" r="32" fill="url(#ps-grad)"/>
   <g clip-path="url(#ps-clip)">
-    <path d="M13 44A22 22 0 1 1 51 44" fill="none" stroke="#38BDF8" stroke-width="3.8" stroke-linecap="round"/>
-    <path d="M27.5 23L11 63H53L36.5 23Z" fill="#0F172A"/>
-    <path d="M27.5 23L11 63M36.5 23L53 63" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round"/>
-    <path d="M32 27.5V32.5M32 38V44.5M32 50.5V58" stroke="#38BDF8" stroke-width="3" stroke-linecap="round"/>
-    <circle cx="32" cy="17.5" r="3.6" fill="#FFFFFF"/>
+    <path d="M11.5 45A24 24 0 1 1 52.5 45" fill="none" stroke="#38BDF8" stroke-width="4" stroke-linecap="round"/>
+    <path d="M27.2 22.5L9.5 64H54.5L36.8 22.5Z" fill="#0F172A"/>
+    <path d="M27.2 22.5L9.5 64M36.8 22.5L54.5 64" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round"/>
+    <path d="M32 27.5V32.5M32 38.5V45M32 51V59" stroke="#38BDF8" stroke-width="3.2" stroke-linecap="round"/>
+    <circle cx="32" cy="17" r="3.8" fill="#FFFFFF"/>
   </g>
 </svg>`;
 
